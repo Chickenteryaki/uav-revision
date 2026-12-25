@@ -208,7 +208,10 @@ kbd{font:600 13px var(--body);border:1px solid var(--line);border-bottom-width:2
  .q{break-inside:avoid}.level{break-after:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style><script>// Shared by every page: theme, saved marks, maths.
 const UAV={key:'uavs.marks',
- marks(){try{return JSON.parse(localStorage.getItem(this.key))||{}}catch(e){return {}}},
+ isId:i=>/^((S2-)?T[1-8]-[EMXHVU]|X-[DFOS])\d{2}$/.test(i),
+ // only real question ids with mark 1 or 2 are ever used, whatever a loaded file contains
+ clean(o){return Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>this.isId(k)&&(v===1||v===2)))},
+ marks(){try{return this.clean(JSON.parse(localStorage.getItem(this.key)))}catch(e){return {}}},
  save(m){try{localStorage.setItem(this.key,JSON.stringify(m));return true}catch(e){return false}},
  get(k,d){try{const v=localStorage.getItem('uavs.'+k);return v===null?d:v}catch(e){return d}},
  set(k,v){try{localStorage.setItem('uavs.'+k,v)}catch(e){}},

@@ -52,7 +52,10 @@ table.tb.hd th{font-weight:700;background:#edf3f6;border-bottom:2px solid #0f4c8
 @media screen and (min-width:1200px){.sheet.cram{max-width:min(1480px,calc(100vw - 80px));columns:2;column-gap:56px}.cram h1{column-span:all}.cram h2{margin-top:14px}.cram h2:nth-of-type(2){break-before:column}.cram table.tb{width:100%}}
 </style><script>// Shared by every page: theme, saved marks, maths.
 const UAV={key:'uavs.marks',
- marks(){try{return JSON.parse(localStorage.getItem(this.key))||{}}catch(e){return {}}},
+ isId:i=>/^((S2-)?T[1-8]-[EMXHVU]|X-[DFOS])\d{2}$/.test(i),
+ // only real question ids with mark 1 or 2 are ever used, whatever a loaded file contains
+ clean(o){return Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>this.isId(k)&&(v===1||v===2)))},
+ marks(){try{return this.clean(JSON.parse(localStorage.getItem(this.key)))}catch(e){return {}}},
  save(m){try{localStorage.setItem(this.key,JSON.stringify(m));return true}catch(e){return false}},
  get(k,d){try{const v=localStorage.getItem('uavs.'+k);return v===null?d:v}catch(e){return d}},
  set(k,v){try{localStorage.setItem('uavs.'+k,v)}catch(e){}},

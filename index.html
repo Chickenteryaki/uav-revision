@@ -208,7 +208,10 @@ kbd{font:600 13px var(--body);border:1px solid var(--line);border-bottom-width:2
  .q{break-inside:avoid}.level{break-after:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style><script>// Shared by every page: theme, saved marks, maths.
 const UAV={key:'uavs.marks',
- marks(){try{return JSON.parse(localStorage.getItem(this.key))||{}}catch(e){return {}}},
+ isId:i=>/^((S2-)?T[1-8]-[EMXHVU]|X-[DFOS])\d{2}$/.test(i),
+ // only real question ids with mark 1 or 2 are ever used, whatever a loaded file contains
+ clean(o){return Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>this.isId(k)&&(v===1||v===2)))},
+ marks(){try{return this.clean(JSON.parse(localStorage.getItem(this.key)))}catch(e){return {}}},
  save(m){try{localStorage.setItem(this.key,JSON.stringify(m));return true}catch(e){return false}},
  get(k,d){try{const v=localStorage.getItem('uavs.'+k);return v===null?d:v}catch(e){return d}},
  set(k,v){try{localStorage.setItem('uavs.'+k,v)}catch(e){}},
@@ -241,8 +244,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('.total').textContent=got?`${got} of ${all} questions done`:`${all} questions, none done yet`;
   $$('.wp').forEach(w=>{const t=w.dataset.t,f=(n(`T${t}-`)+n(`S2-T${t}-`))/440;$('.arc',w).setAttribute('stroke-dasharray',`${f*138.3} 200`)});
   if(first){first=false;place(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{halt=fly(0,L,1800,place)}))}else if(L!==goal){halt();halt=fly(at,L,900,place)}goal=L;
-  $('.again').hidden=!redo.length;$('.redo').innerHTML=redo.slice(0,24).map(i=>`<a href="${pageOf(i)}">${i}</a>`).join('')+(redo.length>24?`<span>and ${redo.length-24} more, under "Do again" in each pack</span>`:'');
-  const last=UAV.get('last','');if(last){$('.last').hidden=false;$('.last').href=pageOf(last);$('.last').textContent='Continue from '+last}
+  $('.again').hidden=!redo.length;$('.redo').replaceChildren(...redo.slice(0,24).map(i=>{const a=document.createElement('a');a.href=pageOf(i);a.textContent=i;return a}),redo.length>24?`and ${redo.length-24} more, under "Do again" in each pack`:'');
+  const last=UAV.get('last','');if(UAV.isId(last)){$('.last').hidden=false;$('.last').href=pageOf(last);$('.last').textContent='Continue from '+last}
  }
  // pointing at a topic shows its full name and progress under the title
  const lead=$('.lead'),rest=lead.textContent;
@@ -253,7 +256,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('.save').onclick=()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('uavs.'))o[k]=localStorage.getItem(k)}}catch(e){}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='uav_progress.json';a.click()};
  const f=$('.foot input');$('.load').onclick=()=>f.click();
- f.onchange=async()=>{const b=$('.load');try{const o=JSON.parse(await f.files[0].text());let k=0;for(const x in o)if(x.startsWith('uavs.')&&typeof o[x]==='string'){let v=o[x];if(x===UAV.key||x.startsWith('uavs.paper.')){try{const mine=JSON.parse(localStorage.getItem(x))||{};v=JSON.stringify({...mine,...JSON.parse(v)})}catch(e){}}localStorage.setItem(x,v);k++}
+ f.onchange=async()=>{const b=$('.load');try{const o=JSON.parse(await f.files[0].text());let k=0;for(const x in o)if(/^uavs\.(marks|last|exam|theme|(paper|ticks|clock)\.[1-8])$/.test(x)&&typeof o[x]==='string'){let v=o[x];if(x===UAV.key||x.startsWith('uavs.paper.')){try{const mine=JSON.parse(localStorage.getItem(x))||{};v=JSON.stringify({...mine,...JSON.parse(v)})}catch(e){}}localStorage.setItem(x,v);k++}
   b.textContent=k?'Progress loaded':'That file has no saved progress';paint()}catch(e){b.textContent='Could not read that file. Choose uav_progress.json'}};
  addEventListener('storage',paint);addEventListener('pageshow',paint);paint();
 });
