@@ -1,79 +1,95 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.11/; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src data:; connect-src https://api.github.com/; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Practice questions, worked solutions and timed papers for a UAV systems engineering module."><title>Practice Paper 5: mark scheme</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f4c81'/%3E%3Cg transform='translate(21 20) rotate(-45)' fill='%23fff'%3E%3Cpath d='M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z'/%3E%3C/g%3E%3C/svg%3E"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&amp;family=B612:wght@400;700&amp;display=swap"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script><style>/* Used by every page: motion curves, corner sizes, page changes, the sync light and short messages. */
-:root{--out:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1);--r1:8px;--r2:12px;--r3:4px}
-@media screen and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-::view-transition-group(*){animation-duration:.46s;animation-timing-function:var(--move)}
-::view-transition-old(root){animation:vt-out .14s ease both}::view-transition-new(root){animation:vt-in .3s .08s ease both}
-:is(::view-transition-old(hero),::view-transition-new(hero)){height:100%;object-fit:cover;object-position:top}::view-transition-group(hero){overflow:clip}
-::view-transition-new(side):only-child{animation:vt-side .4s var(--out) both}::view-transition-old(side):only-child{animation:vt-side .2s ease reverse both}
-@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}@keyframes vt-side{from{transform:translateX(-100%)}}
-/* light and dark change: the new colours open out from the button */
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.11/; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src data:; connect-src https://api.github.com/; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Practice questions, worked solutions and timed papers for a UAV systems engineering module."><title>Practice Paper 5: mark scheme</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f4c81'/%3E%3Cg transform='translate(21 20) rotate(-45)' fill='%23fff'%3E%3Cpath d='M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z'/%3E%3C/g%3E%3C/svg%3E"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..800&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script><style>/* Used by every page: colours, type, the top bar, buttons, page changes and messages. Same family as the optimisation site. */
+:root{--bg:#fff;--sub:#f3f6f9;--ink:#0f2233;--mut:#50657a;--line:#dbe4eb;--btn:#0f2233;--on2:#fff;--link:#0f5a9c;--mag:#b8156f;--focus:#0f5a9c;--warm:#fdf2e6;
+ --e:#25794b;--m:#e0b01c;--x:#e07a1f;--h:#b9382c;--v:#6f3a96;--t:#2372a8;--fig:#a9b9c7;
+ --f-s0:#6fb2d3;--f-s1:#a8d6e6;--f-c0:#bfd99c;--f-c1:#e9e0a2;--f-c2:#e2bd7b;--f-c3:#c08a5c;--f-c4:#f3ece4;--f-ln:#5b4a2e;--f-k0:#5c98b8;--f-k1:#2c5f80;--f-uav:#f7fafc;
+ --ui:"Mona Sans","Segoe UI",system-ui,sans-serif;--read:"STIX Two Text",Cambria,Georgia,serif;--card:var(--bg);--soft:var(--sub);
+ --out:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1);--r1:.56rem;--r2:.75rem;--r3:1.5rem;color-scheme:light}
+:root[data-theme=dark]{--bg:#0d1b2a;--sub:#152739;--ink:#ecf3f8;--mut:#9fb3c4;--line:#27405a;--btn:#ecf3f8;--on2:#0d1b2a;--link:#8cc4f2;--mag:#ff6fb5;--focus:#8cc4f2;--warm:#2d2a2c;
+ --e:#4fb67f;--m:#e8c04a;--x:#ee944a;--h:#e0695d;--v:#a778cf;--t:#5aa9dc;--fig:#4d6880;
+ --f-s0:#14405f;--f-s1:#1f5c80;--f-c0:#3f6b4f;--f-c1:#7d8550;--f-c2:#a07f4b;--f-c3:#8a5f45;--f-c4:#d9d2ca;--f-ln:#0d1b2a;--f-k0:#17405c;--f-k1:#0a2233;color-scheme:dark}
+.lv1{--lv:var(--e);--on:#fff}.lv2{--lv:var(--m);--on:#0f2233}.lv3{--lv:var(--x);--on:#0f2233}.lv4{--lv:var(--h);--on:#fff}.lv5{--lv:var(--v);--on:#fff}.lvt{--lv:var(--t);--on:#fff}
+:root[data-theme=dark] :is(.lv1,.lv2,.lv3,.lv4,.lv5,.lvt){--on:#0b1a28}
+/* everything is sized in rem, so a large monitor gets a larger page instead of empty edges */
+@media screen{html{font-size:16px;scrollbar-gutter:stable}@media(min-width:1700px){html{font-size:18.5px}}@media(min-width:2300px){html{font-size:21px}}}
+*{box-sizing:border-box}[hidden]{display:none!important}.defs{position:absolute;width:0;height:0}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:3px;border-radius:4px}
+.i{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* top bar: the page slides under it */
+.top{view-transition-name:top;position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:1.75rem;height:3.75rem;padding:0 1.5rem;font:500 .95rem/1.4 var(--ui);color:var(--ink);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.top a{color:inherit;text-decoration:none}.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1rem;font-stretch:112%;letter-spacing:-.01em;white-space:nowrap}.logo svg{width:1.7rem;height:1.7rem;fill:var(--mag);rotate:-45deg}
+.top nav{display:flex;gap:.25rem}.top nav a{padding:.42rem .75rem;border-radius:.45rem;color:var(--mut);white-space:nowrap}.top nav a:hover,.top nav a[aria-current]{color:var(--ink);background:var(--sub)}
+.tools{margin-left:auto;display:flex;gap:.25rem;align-items:center}.ib{display:grid;place-items:center;width:2.5rem;height:2.5rem;border:0;border-radius:.5rem;background:none;color:var(--mut);cursor:pointer;padding:0}.ib:hover{background:var(--sub);color:var(--ink)}
+.cd{padding:.42rem .8rem;border-radius:.5rem;background:var(--sub);font-size:.9rem;color:var(--mut)!important;white-space:nowrap;margin-right:.4rem}.cd b{color:var(--ink);font-weight:700;font-size:1rem}
+.syncchip.syncchip{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}.top .syncchip{font:inherit;border:0;background:none;cursor:pointer;font-size:.9rem;color:var(--mut);padding:.42rem .7rem;border-radius:.5rem}.top .syncchip:hover{background:var(--sub);color:var(--ink)}
+.syncchip::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#8ea4b3;flex:none}.syncchip[data-s=on]::before,.syncchip[data-s=busy]::before{background:#35b57a}.syncchip[data-s=wait]::before{background:#e8a93a}.syncchip[data-s=stop]::before{background:#e0695d}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:0 1.25rem;border-radius:var(--r1);border:1px solid var(--btn);background:var(--btn);color:var(--on2);font:600 .97rem/1.2 var(--ui);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:color-mix(in srgb,var(--btn) 86%,var(--bg))}.btn.alt{background:var(--bg);color:var(--ink);border-color:var(--line)}.btn.alt:hover{background:var(--sub)}.btn:disabled{opacity:.4;cursor:default}
+.ln{border:0;background:none;padding:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}.ln:hover{text-decoration-thickness:2px}
+/* messages */
+.toasts{position:fixed;left:50%;bottom:5.6rem;z-index:20;display:grid;gap:.6rem;justify-items:center;pointer-events:none;translate:-50% 0}
+.toast{background:var(--btn);color:var(--on2);font:500 .95rem/1.4 var(--ui);padding:.7rem 1.15rem;border-radius:var(--r2);display:flex;gap:.8rem;align-items:center;box-shadow:0 18px 40px -18px #000a;pointer-events:auto}.toast svg{width:1.6rem;height:1.6rem;fill:color-mix(in srgb,var(--mag) 60%,var(--on2));flex:none}
+/* page changes */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:var(--move)}::view-transition-group(top){z-index:9}
+::view-transition-old(root){animation:vt-out .14s ease both}::view-transition-new(root){animation:vt-in .32s .06s ease both}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
 .flip *{view-transition-name:none!important}.flip::view-transition-old(root),.flip::view-transition-new(root){animation:none;mix-blend-mode:normal}
-.syncchip.syncchip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.syncchip::before{content:"";width:9px;height:9px;border-radius:50%;background:#8ea4b3;flex:none;transition:background .3s}
-.syncchip[data-s=on]::before,.syncchip[data-s=busy]::before{background:#35b57a}.syncchip[data-s=wait]::before{background:#e8a93a}.syncchip[data-s=stop]::before{background:#e0695d}
-.toasts{position:fixed;left:50%;bottom:28px;z-index:20;display:grid;gap:10px;justify-items:center;pointer-events:none;translate:-50% 0}
-.toast{background:#10273c;color:#fff;font:600 16px/1.4 var(--body);padding:12px 20px;border-radius:var(--r2);box-shadow:0 10px 30px -8px #0009;display:flex;gap:12px;align-items:center;border:1px solid #ffffff2b}
-.toast svg{width:26px;height:26px;fill:#ff8ec6;flex:none}
-@media screen and (prefers-reduced-motion:no-preference){
+@media screen and (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+ .btn,.ib,.top a,button{transition:background-color .16s,color .16s,border-color .16s,transform .16s var(--out)}.btn:active,.ib:active{transform:scale(.97)}.themebtn .i{transition:transform .5s var(--out)}[data-theme=light] .themebtn .i{transform:rotate(90deg)}.logo svg{transition:transform .5s var(--out)}.logo:hover svg{transform:translate(4px,0)}
  .toast{transition:opacity .3s ease,transform .4s var(--out)}.toast.out{opacity:0;transform:translateY(10px) scale(.97)}@starting-style{.toast{opacity:0;transform:translateY(24px) scale(.96)}}
  .syncchip[data-s=busy]::before{animation:sync 1s ease-in-out infinite alternate}}
 @keyframes sync{to{opacity:.35;transform:scale(.7)}}
-@media print{.toasts,.syncchip{display:none!important}}
-/* Papers, mark schemes and the last-day sheet: a white sheet on a chart-coloured desk, in both themes. */
-:root{--ground:#d5e4ea;--barbg:#0f4c81;--mag:#b0186b;--body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;--head:B612,"Atkinson Hyperlegible Next","Segoe UI",sans-serif}
-:root[data-theme=dark]{--ground:#0f2031;--barbg:#143a5c}
-*{box-sizing:border-box}[hidden]{display:none!important}.defs{position:absolute;width:0;height:0}
-body{margin:0;background:var(--ground);color:#10273c;font:400 16px/1.55 var(--body)}
-.sheet{view-transition-name:sheet;box-shadow:0 18px 50px -34px #000c;--card:#fff;--ink:#10273c;background:#fff;max-width:860px;margin:26px auto 70px;padding:46px 58px 54px;border-top:6px solid var(--mag)}
-.pbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--barbg);color:#fff;padding:10px 24px;font-size:15.5px}
-.pbar a{color:#fff;text-underline-offset:3px}.pbar .sp{flex:1}
-.pbar button{font:600 15px var(--body);padding:6px 13px;border:1.5px solid #ffffff80;border-radius:var(--r1);background:transparent;color:#fff;cursor:pointer}.pbar button:hover{border-color:#fff}
-.pbar .start{background:#fff;color:#0f4c81;border-color:#fff}
-.clock{font:700 21px var(--head);font-variant-numeric:tabular-nums}.phase{opacity:.92}.over .clock,.over .phase{color:#ffd9a0}
-:focus-visible{outline:3px solid #f27db7;outline-offset:2px}
-.top{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:#4f6577}
-h1,h2,h3{font-family:var(--head);line-height:1.28;text-wrap:balance}
-h1{font-size:28px;margin:30px 0 8px;text-align:center}h1.k{font-size:20px;margin-top:4px;color:var(--mag)}
-h2{font-size:23px;margin:38px 0 14px;color:#0f4c81;border-bottom:3px solid #0f4c81;padding-bottom:5px}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce){.top,.dock{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media(max-width:1000px){.top{gap:.6rem;padding:0 .9rem}.logo span,.top .cd,.top .syncchip{display:none!important}.top nav a{padding:.4rem .5rem;font-size:.85rem}}
+@media print{:root,:root[data-theme=dark]{color-scheme:light;background:#fff}.toasts,.top,.syncchip{display:none!important}}
+/* Papers, mark schemes and the last-day sheet: a white sheet on a quiet desk, in both themes. */
+:root{--ground:var(--sub);--blue:#0f4c81}:root[data-theme=dark]{--ground:#0a1622}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.55 var(--ui);-webkit-font-smoothing:antialiased}
+.sheet{view-transition-name:sheet;box-shadow:0 30px 70px -50px #000a,0 0 0 1px #0f22330d;color:#0f2233;--card:#fff;--ink:#0f2233;--mag:#b8156f;background:#fff;border-radius:14px;max-width:860px;margin:30px auto 80px;padding:52px 62px 58px;font:400 17px/1.55 var(--read)}
+.pbar{position:sticky;top:3.75rem;z-index:3;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;padding:.6rem 1.5rem;font-size:.95rem;color:var(--mut);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
+.pbar b{color:var(--ink);font-weight:650;font-size:1.05rem}.pbar a{color:var(--link);font-weight:550;text-decoration:none}.pbar a:hover{text-decoration:underline;text-underline-offset:3px}.pbar .sp{flex:1}.pbar .btn{min-height:2.3rem;padding:0 1rem;font-size:.92rem}
+.clock{font:700 1.3rem var(--ui);color:var(--ink);font-variant-numeric:tabular-nums}.over .clock,.over .phase{color:#c4551a}:root[data-theme=dark] .over :is(.clock,.phase){color:#ffb27a}
+.hd{display:flex;justify-content:space-between;gap:16px;font:400 14px var(--ui);color:#50657a}
+h1,h2,h3{font-family:var(--ui);line-height:1.28;text-wrap:balance}
+h1{font-size:29px;margin:30px 0 8px;text-align:center;letter-spacing:-.022em}h1.k{font-size:20px;margin-top:4px;color:var(--mag)}
+h2{font-size:23px;margin:38px 0 14px;letter-spacing:-.015em;border-bottom:2px solid #0f2233;padding-bottom:7px}
 h3{font-size:17px;margin:28px 0 6px}
-.rub{text-align:center;margin:14px 30px 8px;line-height:1.6}.note{font-size:14.5px;color:#4f6577;text-align:center}
+.rub{text-align:center;margin:14px 30px 8px;line-height:1.6}.note{font-size:14.5px;color:#50657a;text-align:center}
 .qq{margin:0 0 22px}p{margin:7px 0}ul{margin:4px 0 6px 20px;padding:0}li{margin:3px 0}li::marker{color:var(--mag)}
-.part{display:grid;grid-template-columns:34px minmax(0,1fr) 58px;margin:5px 0}.part.two{grid-template-columns:34px minmax(0,1fr)}.rn{padding-top:7px;font-weight:600;color:#4f6577}.mk{text-align:right;align-self:end;padding-bottom:7px;font-size:14.5px}
+.part{display:grid;grid-template-columns:34px minmax(0,1fr) 58px;margin:5px 0}.part.two{grid-template-columns:34px minmax(0,1fr)}.rn{padding-top:7px;font-weight:600;color:#50657a}.mk{text-align:right;align-self:end;padding-bottom:7px;font-size:14.5px}
 .solo{display:grid;grid-template-columns:minmax(0,1fr) 58px}
 .m{font-weight:700;color:#0f4c81;background:#dfebf5;border-radius:3px;padding:0 5px;font-size:13px;white-space:nowrap}
-.fig{margin:12px 0;text-align:center;overflow-x:auto}.fig svg{max-width:100%;height:auto;color:#10273c}
+.fig{margin:12px 0;text-align:center;overflow-x:auto}.fig svg{max-width:100%;height:auto;color:#0f2233}
 .tw{overflow-x:auto}table.tb{border-collapse:collapse;margin:10px auto;font-size:15px}table.tb :is(td,th){border:1px solid #8ea4b3;padding:4px 10px;text-align:center;font-weight:400}
 table.tb.hd th{font-weight:700;background:#edf3f6;border-bottom:2px solid #0f4c81}table.tb.txt :is(td,th){text-align:left}table.tb .dg{background:#d3e5f0}
 .slip,.say{padding:7px 13px;margin:9px 0;font-size:15px;border-radius:4px}.slip{background:#fdeedd;border:1px solid #e9b98a}.say{background:#e3f2e8;border:1px solid #9dcbae}
 .slip>strong,.say>strong,.slip>strong+p,.say>strong+p{display:inline}
-.meta{font:400 14px var(--body);color:#4f6577;float:right;padding-top:3px}.meta a{color:#0f5a9c}
-.score{display:flex;gap:7px;align-items:center;font-size:15px;color:#4f6577;margin:8px 0 0}.score input{width:64px;font:600 16px var(--body);padding:5px 7px;border:1.5px solid #8ea4b3;border-radius:5px;text-align:right;color:#10273c;background:#fff}
+.meta{font:400 14px var(--ui);color:#50657a;float:right;padding-top:3px}.meta a{color:#0f5a9c}
+.score{display:flex;gap:7px;align-items:center;font-size:15px;color:#50657a;margin:8px 0 0}.score input{width:64px;font:600 16px var(--ui);padding:5px 7px;border:1.5px solid #8ea4b3;border-radius:5px;text-align:right;color:#0f2233;background:#fff}
 .katex{font-size:1.05em}.katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden}
 .end{text-align:center;margin-top:28px;font-size:14px}
-@media(max-width:700px){.sheet{padding:22px 16px;margin-top:0}.rub{margin:12px 0}.pbar{padding:9px 14px;gap:6px 12px}.meta{float:none;display:block}.part{grid-template-columns:28px minmax(0,1fr) 48px}h1{font-size:23px}.phase{display:none}}
-.beside{display:none;color:var(--deskink)}:root{--deskink:#10273c;--deskline:#a9c1cc;--deskcard:#eef5f8}:root[data-theme=dark]{--deskink:#e6eff5;--deskline:#31495f;--deskcard:#182d42}
-[id]{scroll-margin-top:70px}
-.ring{display:block;width:190px;margin:0 auto 6px}.ring circle{fill:none;stroke:var(--deskline);stroke-width:7}.ring .arc{stroke:var(--mag);transition:stroke-dasharray .6s}:root[data-theme=dark] .ring .arc{stroke:#f27db7}.ring path{stroke:var(--deskink);stroke-width:2.5}
-.ring text{font:700 23px var(--head);text-anchor:middle;fill:var(--deskink);font-variant-numeric:tabular-nums}.ring .sm{font:400 10.5px var(--body)}
+@media(max-width:700px){.sheet{padding:22px 16px;margin-top:0}.rub{margin:12px 0}.meta{float:none;display:block}.part{grid-template-columns:28px minmax(0,1fr) 48px}h1{font-size:23px}.phase{display:none}}
+.beside{display:none;color:var(--deskink)}:root{--deskink:var(--ink);--deskline:var(--line);--deskcard:var(--bg)}
+[id]{scroll-margin-top:8rem}
+.ring{display:block;width:190px;margin:0 auto 6px}.ring circle{fill:none;stroke:var(--deskline);stroke-width:7}.ring .arc{stroke:var(--mag);transition:stroke-dasharray .6s}:root[data-theme=dark] .ring .arc{stroke:var(--mag)}.ring path{stroke:var(--deskink);stroke-width:2.5}
+.ring text{font:700 23px var(--ui);text-anchor:middle;fill:var(--deskink);font-variant-numeric:tabular-nums}.ring .sm{font:400 10.5px var(--ui)}
 .beside h2{font-size:17px;color:inherit;border:0;margin:14px 0 4px;padding:0}.beside p{font-size:14px;opacity:.8}
 .list div{display:flex;gap:9px;align-items:center;padding:4px 10px;border-radius:6px;font-size:15px;transition:background .2s}.list a{color:inherit;text-decoration:none;flex:1}.list a:hover{text-decoration:underline}.list .here{background:var(--deskline)}
 .list span{font-variant-numeric:tabular-nums;opacity:.85}.list .ok span{color:#1d7a48;font-weight:700;opacity:1}.list .low span{color:#a8301f;font-weight:700;opacity:1}:root[data-theme=dark] .list .ok span{color:#6fd39b}:root[data-theme=dark] .list .low span{color:#ff9a8c}
 .list input{appearance:none;width:18px;height:18px;margin:0;border:1.5px solid var(--deskline);border-radius:5px;display:grid;place-items:center;cursor:pointer;flex:none}.list input:hover{border-color:var(--deskink)}.list input:checked{background:var(--mag);border-color:var(--mag)}
 .list input::before{content:"";width:10px;height:5px;border:solid #fff;border-width:0 0 2.4px 2.4px;transform:translateY(-1.5px) rotate(-45deg) scale(.5);opacity:0}.list input:checked::before{opacity:1;transform:translateY(-1.5px) rotate(-45deg)}
-.hand{transform-origin:60px 60px}.ring .dot{fill:var(--mag);stroke:var(--deskcard);stroke-width:2}:root[data-theme=dark] .ring .dot{fill:#f27db7}.late .ring :is(.arc){stroke:#e07a1f!important}.late .ring .dot{fill:#e07a1f!important}
+.hand{transform-origin:60px 60px}.ring .dot{fill:var(--mag);stroke:var(--deskcard);stroke-width:2}:root[data-theme=dark] .ring .dot{fill:var(--mag)}.late .ring :is(.arc){stroke:#e07a1f!important}.late .ring .dot{fill:#e07a1f!important}
 .ans{height:5px;border-radius:3px;background:var(--deskline);overflow:hidden;margin-top:6px}.ans i{display:block;height:100%;background:var(--mag);transform:scaleX(0);transform-origin:left}
-.pbar .syncchip{text-decoration:none}.pbar .syncchip:hover{text-decoration:underline}
 @media screen and (prefers-reduced-motion:no-preference){.hand{transition:transform .9s var(--out)}.ring .arc{transition:stroke-dasharray .9s var(--out),stroke .4s!important}.ans i{transition:transform .5s var(--out)}
- .list input,.list input::before{transition:background .15s,border-color .15s,opacity .15s,transform .22s var(--out)}.list input:active,.pbar button:active{transform:scale(.92)}.pbar button{transition:transform .16s var(--out),border-color .16s}
- .going .dot{animation:tick 1s ease-in-out infinite alternate}}@keyframes tick{to{r:7px}}
-@view-transition{navigation:auto}
+ .list input,.list input::before{transition:background .15s,border-color .15s,opacity .15s,transform .22s var(--out)}.list input:active{transform:scale(.92)} .going .dot{animation:tick 1s ease-in-out infinite alternate}}@keyframes tick{to{r:7px}}
 @media screen and (min-width:1140px){.has-side{--w:860px;--gap:calc((100vw - var(--w) - 330px)/2)}@media(max-width:1299px){.has-side{--w:790px}.has-side .sheet{padding-inline:44px}}.has-side .sheet{max-width:var(--w)}.has-side .sheet{margin-left:var(--gap)}
- .has-side .beside{display:block;position:fixed;top:74px;left:calc(var(--gap) + var(--w) + 34px);width:290px;max-height:calc(100vh - 84px);overflow:auto;background:var(--deskcard);border:1px solid var(--deskline);border-radius:var(--r2);padding:18px 16px;box-shadow:0 12px 30px -20px #0009}
+ .has-side .beside{display:block;position:fixed;top:8.2rem;left:calc(var(--gap) + var(--w) + 34px);width:290px;max-height:calc(100vh - 9rem);overflow:auto;background:var(--deskcard);border-radius:14px;padding:18px 16px;box-shadow:0 30px 70px -50px #000a,0 0 0 1px var(--line)}
  .has-side .pbar .clock{display:none}}
 @media screen and (max-height:900px){.ring{width:130px}.list div{padding:2px 10px}.beside h2{margin-top:8px}.beside p{margin:6px 0 0}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @page{size:A4;margin:16mm 17mm}
-@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;color:#000;font-size:11.4pt;line-height:1.48}.sheet{margin:0;padding:0;max-width:none;border:0}.pbar,.score,.beside{display:none!important}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;color:#000;font-size:11.4pt;line-height:1.48}.sheet{margin:0;padding:0;max-width:none;border:0;border-radius:0;box-shadow:none;font-size:11.4pt}.pbar,.score,.beside{display:none!important}
  .qq>p,.part,.solo,.fig,table.tb,.slip,.say{break-inside:avoid}h2,h3,.qq>p{break-after:avoid}.secB{break-before:page}.cover{break-after:page;padding-top:30mm}}
 </style><script>// Shared by every page: theme, saved marks, maths.
 const UAV={key:'uavs.marks',
@@ -90,15 +106,23 @@ const UAV={key:'uavs.marks',
  own:/^uavs\.(marks|last|exam|theme|(paper|ticks|clock)\.[1-8])$/,
  theme(t){document.documentElement.dataset.theme=t;this.set('theme',t)}};
 document.documentElement.dataset.theme=UAV.get('theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-const themeBtn=b=>{const f=()=>b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';f();b.onclick=()=>{const h=document.documentElement,go=()=>{UAV.theme(h.dataset.theme==='dark'?'light':'dark');f()};if(CALM||!document.startViewTransition)return go();
+const themeBtn=b=>{const h=document.documentElement,f=()=>{const t=h.dataset.theme==='dark'?'Light mode':'Dark mode';b.title=t;b.setAttribute('aria-label',t)};f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:['data-theme']});
+ b.onclick=()=>{const go=()=>UAV.theme(h.dataset.theme==='dark'?'light':'dark');if(CALM||!document.startViewTransition)return go();
  const r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));h.classList.add('flip');const v=document.startViewTransition(go);
  v.ready.then(()=>h.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:560,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'}),()=>{});v.finished.finally(()=>h.classList.remove('flip'))}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-document.addEventListener('DOMContentLoaded',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
- $$('.themebtn').forEach(themeBtn)});
+const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches,OUT='cubic-bezier(.23,1,.32,1)';
+// Maths is laid out once per element. Packs do this only for what is on screen, so they open quickly.
+const texed=new WeakSet(),maths=e=>{if(!e||texed.has(e)||!window.renderMathInElement)return;texed.add(e);renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})};
+// ---- questions by id: where each one lives, its level colour and its names
+const LV={E:['lv1','Easy'],M:['lv2','Moderate'],X:['lv3','Exam standard'],H:['lv4','Hard'],V:['lv5','Very hard'],U:['lvt','Tutorial'],D:['lv3','Drawing drills'],F:['lv5','Find the error'],O:['lv4','Older papers'],S:['lv1','Speed rounds']};
+const codeOf=i=>i.split('-').pop()[0],pageOf=id=>(id.startsWith('X-')?'Pack_X':id.startsWith('S2-')?'Set2_'+id.split('-')[1]:'Pack_'+id.split('-')[0])+'.html#'+id;
+// ---- a round of mixed practice lives in this tab only; the marks themselves are saved as usual
+const Ses={get(){try{const s=JSON.parse(sessionStorage.getItem('uavs.round'));return s&&Array.isArray(s.ids)&&s.ids.length&&s.ids.every(i=>UAV.isId(i))?{at:0,res:{},...s}:null}catch(e){return null}},
+ set(s){try{s?sessionStorage.setItem('uavs.round',JSON.stringify(s)):sessionStorage.removeItem('uavs.round')}catch(e){}},
+ start(ids){this.set({ids,at:0,res:{},on:1});location.href=pageOf(ids[0])}};
 // Fly a number from a to b, then stop. Jumps straight to b when the person asked for less motion.
-const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function fly(a,b,ms,draw){let on=true;if(CALM||document.hidden||a===b){draw(b);return()=>{}}const t0=performance.now(),e=x=>x<.5?2*x*x:1-(2-2*x)**2/2;
+function fly(a,b,ms,draw){let on=true;if(CALM||document.hidden||a===b){draw(b);return()=>{}}const t0=performance.now(),e=x=>1-(1-x)**4;
  (function f(t){if(!on)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));draw(a+(b-a)*e(k));if(k<1)requestAnimationFrame(f)})(t0);return()=>{on=false}}
 // A small top-view UAV that points along +x.
 const PLANE='<path d="M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z"/>';
@@ -111,9 +135,21 @@ const counts=new WeakMap();
 function count(e,to,say=v=>v){const c=counts.get(e)||{to:null,at:0,halt(){}};if(c.to===to)return;c.halt();counts.set(e,c);c.to=to;const a=c.at;c.halt=fly(a,to,a?500:1100,v=>{c.at=v;e.textContent=say(Math.round(v))})}
 // Moving pictures stop while they are off the screen.
 const live=els=>{const o=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('rest',!x.isIntersecting)));els.forEach(e=>o.observe(e))};
-document.addEventListener('DOMContentLoaded',()=>{live($$('.chart,.hero,.topics .art'));
+// Add a class the first time something is scrolled into view.
+const seen=(els,f,at=.35)=>{const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){o.unobserve(x.target);f(x.target)}}),{threshold:at});els.forEach(e=>o.observe(e))};
+// The dark highlight slides to the pressed button of a switch.
+function pill(seg){const i=document.createElement('i');seg.prepend(i);const f=()=>{const b=$('button[aria-pressed=true]',seg);if(b&&b.offsetWidth){i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}};new ResizeObserver(f).observe(seg);new MutationObserver(f).observe(seg,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});f()}
+const press=(b,all)=>all.forEach(x=>x.setAttribute('aria-pressed',x===b));
+const daysTo=()=>{const v=UAV.get('exam','');return /^\d{4}-\d\d-\d\d$/.test(v)?Math.round((new Date(v+'T00:00')-new Date().setHours(0,0,0,0))/864e5):null};
+document.addEventListener('DOMContentLoaded',()=>{if(!('lazy' in document.body.dataset))maths(document.body);
+ $$('.themebtn').forEach(themeBtn);$$('.seg').forEach(pill);live($$('.fig0 .art,.tile .art,.ph .art'));
  const c=()=>$$('.syncchip').forEach(e=>{e.dataset.s=Sync.state;e.textContent=Sync.text();e.title=Sync.why});addEventListener('uavsync',c);c();
- addEventListener('uavsync-new',e=>toast(e.detail===1?'1 mark arrived from your other computer':`${e.detail} marks arrived from your other computer`))});
+ const d=()=>{const n=daysTo(),e=$('.cd');if(!e)return;e.hidden=n===null||n<0;e.innerHTML=n===0?'<b>Exam today</b>':`<b>${n}</b> ${n===1?'day':'days'} left`};d();addEventListener('storage',d);
+ addEventListener('uavsync-new',e=>toast(e.detail===1?'1 mark arrived from your other computer':`${e.detail} marks arrived from your other computer`));
+ // a drawing that was clicked travels to its place on the next page, in browsers that do not do this themselves
+ const go=e=>{const a=e.target.closest?.('.pk,.tile'),r=a&&(a.closest('.tr')||a),g=r&&$('.art',r);if(!g)return;const b=g.getBoundingClientRect();try{sessionStorage.setItem('uavs.fly',JSON.stringify([g.style.viewTransitionName,b.x,b.y,b.width,Date.now()]))}catch(x){}};document.addEventListener('click',go,true);
+ const big=$('.ph .art');if(big&&!CALM&&!window.vtShown){try{const[n,x,y,w,t]=JSON.parse(sessionStorage.getItem('uavs.fly')||'[]');sessionStorage.removeItem('uavs.fly');if(n===big.style.viewTransitionName&&Date.now()-t<4000&&big.offsetParent!==undefined){const b=big.getBoundingClientRect();if(b.width)big.animate([{transformOrigin:'0 0',transform:`translate(${x-b.x}px,${y-b.y}px) scale(${w/b.width})`},{transformOrigin:'0 0',transform:'none'}],{duration:560,easing:'cubic-bezier(.77,0,.175,1)'})}}catch(x){}}});
+addEventListener('pagereveal',e=>{window.vtShown=!!e.viewTransition});
 // Progress sync between computers, through one secret gist on the student's own GitHub account.
 // Every mark is kept as item -> [value, time]. The newest change wins, item by item, so two computers can
 // work on different questions at once, and a computer with nothing saved can never wipe the other one.
@@ -224,8 +260,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   ins.forEach(i=>{const id=i.dataset.s+i.dataset.n;
    i.oninput=()=>{if(i.value!==''){const v=Math.min(+i.max,Math.max(0,+i.value));if(v!==+i.value)i.value=v}const m=UAV.obj('paper.'+k);i.value===''?delete m[id]:m[id]=+i.value;UAV.set('paper.'+k,JSON.stringify(m));draw()}});show();addEventListener('storage',show)}
 });
-</script></head><body data-paper="5"><svg class="defs" aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b" stroke="none"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2471a3" stroke="none"/></marker></defs></svg><div class="pbar"><a href="index.html">All papers</a><a href="Paper_5.html">Question paper</a><a href="Paper_5_Solutions.pdf">PDF</a><span class="sp"></span><span class="phase"></span><a class="syncchip" href="../index.html#sync">Sync is off</a><button class="themebtn">Dark mode</button></div><div class="sheet ">
-<div class="top"><span>Practice material, not an official paper</span><span>Practice Paper 5: mark scheme</span></div><h1>Practice Paper 5: mark scheme</h1><p class="note">Blue numbers are the marks for each point, in % of the section. Mark yourself strictly: no mark for an answer you only thought of.<br>Section A and Section B are each out of 100. Your exam mark is their average.</p>
+</script></head><body class="sheetpage" data-paper="5"><svg class="defs" aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b" stroke="none"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2471a3" stroke="none"/></marker></defs></svg><header class="top"><a class="logo" href="../index.html" aria-label="UAV revision, home"><svg viewBox="-21 -19 40 38" aria-hidden="true"><path d="M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z"/></svg><span>UAV revision</span></a><nav aria-label="Site"><a href="../index.html#topics">Topics</a><a href="../Mixed.html">Mixed practice</a><a href="index.html" aria-current=page>Practice papers</a></nav><div class="tools"><a class="cd" href="../index.html" hidden></a><a class="syncchip" href="../index.html#sync">Sync is off</a><a class="ib" href="../Search.html" aria-label="Search questions" title="Search questions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a><button class="ib themebtn" aria-label="Dark mode"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></div></header><div class="pbar"><b>Practice Paper 5: mark scheme</b><a href="Paper_5.html">Question paper</a><a href="Paper_5_Solutions.pdf">PDF</a><span class="sp"></span><span class="phase"></span></div><div class="sheet ">
+<div class="hd"><span>Practice material, not an official paper</span><span>Practice Paper 5: mark scheme</span></div><h1>Practice Paper 5: mark scheme</h1><p class="note">Blue numbers are the marks for each point, in % of the section. Mark yourself strictly: no mark for an answer you only thought of.<br>Section A and Section B are each out of 100. Your exam mark is their average.</p>
 <h2>Section A</h2>
 <div class="qq"><h3>Question 1 <span class="meta">10% &nbsp; more practice: Pack <a href="../Pack_T4.html">4</a></span></h3><p>$\lambda t=5$, $R_u=e^{-5}=0.00674$. <span class="m">[2]</span><br>Two-unit standby group: $R_1=0.75\,e^{-5}(1+5)=0.0303$. <span class="m">[2]</span><br>Three-unit standby group: $R_2=0.75\,e^{-5}(1+5+12.5)=0.0935$. <span class="m">[3]</span><br>In parallel: $R_3=1-(1-R_1)(1-R_2)=0.121$. <span class="m">[2]</span><br>In series with the first unit: $R=R_uR_3=\mathbf{8.15\times10^{-4}}$. <span class="m">[1]</span></p>
 <div class="slip"><strong>Common slip.</strong> 
