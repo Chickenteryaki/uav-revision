@@ -1,12 +1,33 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Practice questions, worked solutions and timed papers for a UAV systems engineering module."><title>Practice Paper 6: mark scheme</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f4c81'/%3E%3Cg transform='translate(21 20) rotate(-45)' fill='%23fff'%3E%3Cpath d='M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z'/%3E%3C/g%3E%3C/svg%3E"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&amp;family=B612:wght@400;700&amp;display=swap"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><style>/* Papers, mark schemes and the last-day sheet: a white sheet on a chart-coloured desk, in both themes. */
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/katex@0.16.11/; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src data:; connect-src https://api.github.com/; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Practice questions, worked solutions and timed papers for a UAV systems engineering module."><title>Practice Paper 6: mark scheme</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f4c81'/%3E%3Cg transform='translate(21 20) rotate(-45)' fill='%23fff'%3E%3Cpath d='M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z'/%3E%3C/g%3E%3C/svg%3E"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&amp;family=B612:wght@400;700&amp;display=swap"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script><style>/* Used by every page: motion curves, corner sizes, page changes, the sync light and short messages. */
+:root{--out:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1);--r1:8px;--r2:12px;--r3:4px}
+@media screen and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(*){animation-duration:.46s;animation-timing-function:var(--move)}
+::view-transition-old(root){animation:vt-out .14s ease both}::view-transition-new(root){animation:vt-in .3s .08s ease both}
+:is(::view-transition-old(hero),::view-transition-new(hero)){height:100%;object-fit:cover;object-position:top}::view-transition-group(hero){overflow:clip}
+::view-transition-new(side):only-child{animation:vt-side .4s var(--out) both}::view-transition-old(side):only-child{animation:vt-side .2s ease reverse both}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}@keyframes vt-side{from{transform:translateX(-100%)}}
+/* light and dark change: the new colours open out from the button */
+.flip *{view-transition-name:none!important}.flip::view-transition-old(root),.flip::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.syncchip.syncchip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.syncchip::before{content:"";width:9px;height:9px;border-radius:50%;background:#8ea4b3;flex:none;transition:background .3s}
+.syncchip[data-s=on]::before,.syncchip[data-s=busy]::before{background:#35b57a}.syncchip[data-s=wait]::before{background:#e8a93a}.syncchip[data-s=stop]::before{background:#e0695d}
+.toasts{position:fixed;left:50%;bottom:28px;z-index:20;display:grid;gap:10px;justify-items:center;pointer-events:none;translate:-50% 0}
+.toast{background:#10273c;color:#fff;font:600 16px/1.4 var(--body);padding:12px 20px;border-radius:var(--r2);box-shadow:0 10px 30px -8px #0009;display:flex;gap:12px;align-items:center;border:1px solid #ffffff2b}
+.toast svg{width:26px;height:26px;fill:#ff8ec6;flex:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ .toast{transition:opacity .3s ease,transform .4s var(--out)}.toast.out{opacity:0;transform:translateY(10px) scale(.97)}@starting-style{.toast{opacity:0;transform:translateY(24px) scale(.96)}}
+ .syncchip[data-s=busy]::before{animation:sync 1s ease-in-out infinite alternate}}
+@keyframes sync{to{opacity:.35;transform:scale(.7)}}
+@media print{.toasts,.syncchip{display:none!important}}
+/* Papers, mark schemes and the last-day sheet: a white sheet on a chart-coloured desk, in both themes. */
 :root{--ground:#d5e4ea;--barbg:#0f4c81;--mag:#b0186b;--body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;--head:B612,"Atkinson Hyperlegible Next","Segoe UI",sans-serif}
 :root[data-theme=dark]{--ground:#0f2031;--barbg:#143a5c}
 *{box-sizing:border-box}[hidden]{display:none!important}.defs{position:absolute;width:0;height:0}
 body{margin:0;background:var(--ground);color:#10273c;font:400 16px/1.55 var(--body)}
-.sheet{--card:#fff;--ink:#10273c;background:#fff;max-width:860px;margin:26px auto 70px;padding:46px 58px 54px;border-top:6px solid var(--mag)}
+.sheet{view-transition-name:sheet;box-shadow:0 18px 50px -34px #000c;--card:#fff;--ink:#10273c;background:#fff;max-width:860px;margin:26px auto 70px;padding:46px 58px 54px;border-top:6px solid var(--mag)}
 .pbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--barbg);color:#fff;padding:10px 24px;font-size:15.5px}
 .pbar a{color:#fff;text-underline-offset:3px}.pbar .sp{flex:1}
-.pbar button{font:600 15px var(--body);padding:6px 13px;border:1.5px solid #ffffff80;border-radius:6px;background:transparent;color:#fff;cursor:pointer}.pbar button:hover{border-color:#fff}
+.pbar button{font:600 15px var(--body);padding:6px 13px;border:1.5px solid #ffffff80;border-radius:var(--r1);background:transparent;color:#fff;cursor:pointer}.pbar button:hover{border-color:#fff}
 .pbar .start{background:#fff;color:#0f4c81;border-color:#fff}
 .clock{font:700 21px var(--head);font-variant-numeric:tabular-nums}.phase{opacity:.92}.over .clock,.over .phase{color:#ffd9a0}
 :focus-visible{outline:3px solid #f27db7;outline-offset:2px}
@@ -37,10 +58,17 @@ table.tb.hd th{font-weight:700;background:#edf3f6;border-bottom:2px solid #0f4c8
 .beside h2{font-size:17px;color:inherit;border:0;margin:14px 0 4px;padding:0}.beside p{font-size:14px;opacity:.8}
 .list div{display:flex;gap:9px;align-items:center;padding:4px 10px;border-radius:6px;font-size:15px;transition:background .2s}.list a{color:inherit;text-decoration:none;flex:1}.list a:hover{text-decoration:underline}.list .here{background:var(--deskline)}
 .list span{font-variant-numeric:tabular-nums;opacity:.85}.list .ok span{color:#1d7a48;font-weight:700;opacity:1}.list .low span{color:#a8301f;font-weight:700;opacity:1}:root[data-theme=dark] .list .ok span{color:#6fd39b}:root[data-theme=dark] .list .low span{color:#ff9a8c}
-.list input{accent-color:var(--mag);width:16px;height:16px;margin:0}
+.list input{appearance:none;width:18px;height:18px;margin:0;border:1.5px solid var(--deskline);border-radius:5px;display:grid;place-items:center;cursor:pointer;flex:none}.list input:hover{border-color:var(--deskink)}.list input:checked{background:var(--mag);border-color:var(--mag)}
+.list input::before{content:"";width:10px;height:5px;border:solid #fff;border-width:0 0 2.4px 2.4px;transform:translateY(-1.5px) rotate(-45deg) scale(.5);opacity:0}.list input:checked::before{opacity:1;transform:translateY(-1.5px) rotate(-45deg)}
+.hand{transform-origin:60px 60px}.ring .dot{fill:var(--mag);stroke:var(--deskcard);stroke-width:2}:root[data-theme=dark] .ring .dot{fill:#f27db7}.late .ring :is(.arc){stroke:#e07a1f!important}.late .ring .dot{fill:#e07a1f!important}
+.ans{height:5px;border-radius:3px;background:var(--deskline);overflow:hidden;margin-top:6px}.ans i{display:block;height:100%;background:var(--mag);transform:scaleX(0);transform-origin:left}
+.pbar .syncchip{text-decoration:none}.pbar .syncchip:hover{text-decoration:underline}
+@media screen and (prefers-reduced-motion:no-preference){.hand{transition:transform .9s var(--out)}.ring .arc{transition:stroke-dasharray .9s var(--out),stroke .4s!important}.ans i{transition:transform .5s var(--out)}
+ .list input,.list input::before{transition:background .15s,border-color .15s,opacity .15s,transform .22s var(--out)}.list input:active,.pbar button:active{transform:scale(.92)}.pbar button{transition:transform .16s var(--out),border-color .16s}
+ .going .dot{animation:tick 1s ease-in-out infinite alternate}}@keyframes tick{to{r:7px}}
 @view-transition{navigation:auto}
-@media screen and (min-width:1200px){.has-side{--gap:calc((100vw - 860px - 330px)/2)}.has-side .sheet{margin-left:var(--gap)}
- .has-side .beside{display:block;position:fixed;top:74px;left:calc(var(--gap) + 900px);width:290px;max-height:calc(100vh - 84px);overflow:auto;background:var(--deskcard);border:1px solid var(--deskline);border-radius:10px;padding:18px 16px}
+@media screen and (min-width:1140px){.has-side{--w:860px;--gap:calc((100vw - var(--w) - 330px)/2)}@media(max-width:1299px){.has-side{--w:790px}.has-side .sheet{padding-inline:44px}}.has-side .sheet{max-width:var(--w)}.has-side .sheet{margin-left:var(--gap)}
+ .has-side .beside{display:block;position:fixed;top:74px;left:calc(var(--gap) + var(--w) + 34px);width:290px;max-height:calc(100vh - 84px);overflow:auto;background:var(--deskcard);border:1px solid var(--deskline);border-radius:var(--r2);padding:18px 16px;box-shadow:0 12px 30px -20px #0009}
  .has-side .pbar .clock{display:none}}
 @media screen and (max-height:900px){.ring{width:130px}.list div{padding:2px 10px}.beside h2{margin-top:8px}.beside p{margin:6px 0 0}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -53,12 +81,18 @@ const UAV={key:'uavs.marks',
  // only real question ids with mark 1 or 2 are ever used, whatever a loaded file contains
  clean(o){return Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>this.isId(k)&&(v===1||v===2)))},
  marks(){try{return this.clean(JSON.parse(localStorage.getItem(this.key)))}catch(e){return {}}},
- save(m){try{localStorage.setItem(this.key,JSON.stringify(m));return true}catch(e){return false}},
+ // every save goes through put, so the sync can note what changed and when
+ put(k,v){try{const old=localStorage.getItem(k);if(old!==v){Sync.stamp(k,old,v);localStorage.setItem(k,v)}return true}catch(e){return false}},
+ save(m){return this.put(this.key,JSON.stringify(m))},
  get(k,d){try{const v=localStorage.getItem('uavs.'+k);return v===null?d:v}catch(e){return d}},
- set(k,v){try{localStorage.setItem('uavs.'+k,v)}catch(e){}},
+ set(k,v){this.put('uavs.'+k,v)},
+ obj(k){try{const o=JSON.parse(this.get(k,'{}'));return o&&typeof o==='object'?o:{}}catch(e){return {}}},
+ own:/^uavs\.(marks|last|exam|theme|(paper|ticks|clock)\.[1-8])$/,
  theme(t){document.documentElement.dataset.theme=t;this.set('theme',t)}};
 document.documentElement.dataset.theme=UAV.get('theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-const themeBtn=b=>{const f=()=>b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';f();b.onclick=()=>{UAV.theme(document.documentElement.dataset.theme==='dark'?'light':'dark');f()}};
+const themeBtn=b=>{const f=()=>b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';f();b.onclick=()=>{const h=document.documentElement,go=()=>{UAV.theme(h.dataset.theme==='dark'?'light':'dark');f()};if(CALM||!document.startViewTransition)return go();
+ const r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));h.classList.add('flip');const v=document.startViewTransition(go);
+ v.ready.then(()=>h.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:560,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'}),()=>{});v.finished.finally(()=>h.classList.remove('flip'))}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 document.addEventListener('DOMContentLoaded',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
  $$('.themebtn').forEach(themeBtn)});
@@ -68,39 +102,128 @@ function fly(a,b,ms,draw){let on=true;if(CALM||document.hidden||a===b){draw(b);r
  (function f(t){if(!on)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));draw(a+(b-a)*e(k));if(k<1)requestAnimationFrame(f)})(t0);return()=>{on=false}}
 // A small top-view UAV that points along +x.
 const PLANE='<path d="M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z"/>';
+const plane=c=>`<svg class="${c}" viewBox="-21 -19 40 38" aria-hidden="true">${PLANE}</svg>`;
+// A short message at the bottom of the screen.
+function toast(t){let b=$('.toasts');if(!b){b=document.createElement('div');b.className='toasts';b.setAttribute('role','status');document.body.append(b)}
+ const e=document.createElement('div');e.className='toast';e.innerHTML=plane('');e.append(t);b.append(e);setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},3600)}
+// Count a number up or down inside an element.
+const seenN=new WeakMap();function count(e,to,say=v=>v){const a=seenN.get(e)??0;if(a===to&&seenN.has(e))return;seenN.set(e,to);fly(a,to,a?500:1100,v=>e.textContent=say(Math.round(v)))}
+// Moving pictures stop while they are off the screen.
+const live=els=>{const o=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('rest',!x.isIntersecting)));els.forEach(e=>o.observe(e))};
+document.addEventListener('DOMContentLoaded',()=>{live($$('.chart,.hero,.topics .art'));
+ const c=()=>$$('.syncchip').forEach(e=>{e.dataset.s=Sync.state;e.textContent=Sync.text();e.title=Sync.why});addEventListener('uavsync',c);c();
+ addEventListener('uavsync-new',e=>toast(e.detail===1?'1 mark arrived from your other computer':`${e.detail} marks arrived from your other computer`))});
+// Progress sync between computers, through one secret gist on the student's own GitHub account.
+// Every mark is kept as item -> [value, time]. The newest change wins, item by item, so two computers can
+// work on different questions at once, and a computer with nothing saved can never wipe the other one.
+const Sync=(()=>{
+ const API='https://api.github.com/gists',FILE='uav-revision-progress.json',AUTH='uavsync.auth',TIMES='uavsync.times',LS=localStorage;
+ const read=(k,d)=>{try{return JSON.parse(LS.getItem(k))??d}catch(e){return d}};
+ const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
+ // ---- which values may sync, and what each may look like (used for saved, loaded and downloaded data alike)
+ const num=v=>typeof v==='number'&&v>=0&&v<=100,day=v=>typeof v==='string'&&/^(\d{4}-\d\d-\d\d)?$/.test(v);
+ const RULE=[[/^m:(.+)$/,(v,m)=>UAV.isId(m[1])&&(v===1||v===2)],[/^p[1-8]:[AB]\d{1,2}$/,num],[/^t[1-8]:[AB]\d{1,2}$/,v=>v===true],
+  [/^exam$/,day],[/^last$/,v=>UAV.isId(v)],[/^c[1-8]$/,v=>obj(v)===v&&[v.used,v.from].every(x=>typeof x==='number'&&x>=0&&isFinite(x))]];
+ const ok=(k,v)=>RULE.some(([r,f])=>{const m=k.match(r);return m&&f(v,m)});
+ // one storage entry -> its separate items
+ function flat(key,raw){const o={},put=(k,v)=>{if(ok(k,v))o[k]=v},m=key.match(/^uavs\.(?:(marks|exam|last)|(paper|ticks|clock)\.([1-8]))$/);
+  if(!m||raw==null)return o;let j;try{j=JSON.parse(raw)}catch(e){}
+  if(m[1]==='marks')for(const i in obj(j))put('m:'+i,j[i]);
+  else if(m[1])put(m[1],raw);
+  else if(m[2]==='clock')put('c'+m[3],j);
+  else for(const i in obj(j))put(m[2][0]+m[3]+':'+i,j[i]);
+  return o}
+ const KEYS=['uavs.marks','uavs.exam','uavs.last',...['paper','ticks','clock'].flatMap(f=>[1,2,3,4,5,6,7,8].map(k=>`uavs.${f}.${k}`))];
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ // ---- called before every save: note the time of each item that changed (a removed mark is noted too)
+ function stamp(key,old,now){const a=flat(key,old),b=flat(key,now),t=obj(read(TIMES,{}));let hit=false;
+  for(const k of new Set([...Object.keys(a),...Object.keys(b)]))if(!same(a[k],b[k])){t[k]=Math.max(Date.now(),(t[k]||0)+1);hit=true}
+  if(hit){LS.setItem(TIMES,JSON.stringify(t));soon()}}
+ function local(){const t=obj(read(TIMES,{})),o={};KEYS.forEach(k=>{const f=flat(k,LS.getItem(k));for(const i in f)o[i]=[f[i],t[i]||0]});
+  for(const i in t)if(!o[i])o[i]=[null,t[i]];return o}
+ function tidy(o){const r={},max=Date.now()+864e5;for(const [k,e] of Object.entries(obj(o)))if(Array.isArray(e)&&Number.isFinite(e[1])&&e[1]>=0&&e[1]<max&&(e[0]===null?RULE.some(([x])=>x.test(k)):ok(k,e[0])))r[k]=[e[0],e[1]];return r}
+ // newest wins; the same time gives the same answer on both computers
+ const wins=(a,b)=>a[1]!==b[1]?a[1]>b[1]:JSON.stringify(a[0])>JSON.stringify(b[0])&&a[0]!==null||b[0]===null&&a[0]!==null;
+ function merge(a,b){const r={...a};for(const k in b)if(!r[k]||wins(b[k],r[k]))r[k]=b[k];return r}
+ function apply(m){const t={},out={};let n=0,shown=0;const mine=local();
+  for(const k in m){const [v,at]=m[k];if(at)t[k]=at;if(!same(mine[k]?.[0]??null,v)){n++;if(/^[mp]/.test(k))shown++}if(v===null)continue;
+   const p=k.match(/^([mpt])([1-8])?:(.+)$/);if(p){const f=p[1]==='m'?'uavs.marks':`uavs.${p[1]==='p'?'paper':'ticks'}.${p[2]}`;(out[f]??={})[p[3]]=v}
+   else if(k[0]==='c')out['uavs.clock.'+k[1]]=v;else out['uavs.'+k]=v}
+  if(n)KEYS.forEach(k=>{if(k in out)LS.setItem(k,typeof out[k]==='string'?out[k]:JSON.stringify(out[k]));else LS.removeItem(k)});
+  LS.setItem(TIMES,JSON.stringify(t));return [n,shown]}
+ // ---- talking to GitHub
+ let state='off',when=0,busy=null,again=false,timer=0,pause=0,why='',seen=null;
+ const auth=()=>{const a=obj(read(AUTH,{}));return /^[\w-]{20,255}$/.test(a.token)&&/^[0-9a-f]{20,64}$/.test(a.id)?a:null};
+ function say(s,w=''){state=s;why=w;dispatchEvent(new CustomEvent('uavsync'))}
+ async function call(path,token,o={}){const r=await fetch(API+path,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(o.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){const e=Error('HTTP '+r.status);e.status=r.status;e.wait=+r.headers.get('retry-after')||0;throw e}return r.json()}
+ const pack=i=>JSON.stringify({files:{[FILE]:{content:JSON.stringify({v:1,items:i})}}});
+ async function items(g){const f=g.files?.[FILE];if(!f)return {};if(f.truncated)throw Error('too big');return tidy(JSON.parse(f.content).items)}
+ async function round(){const a=auth();if(!a)return say('off');say('busy');
+  try{const there=await items(await call('/'+a.id,a.token)),all=merge(there,local()),[n,shown]=apply(all);seen=all;
+   if(n){dispatchEvent(new Event('storage'));if(shown)dispatchEvent(new CustomEvent('uavsync-new',{detail:shown}))}
+   if(Object.keys(all).some(k=>!same(all[k],there[k]))){const body=pack(all);await call('/'+a.id,a.token,{method:'PATCH',body,keepalive:body.length<6e4})}
+   when=Date.now();say('on')}
+  catch(e){if(e.status===401)say('stop','GitHub no longer accepts the key. It may have expired. Make a new one and connect again.');
+   else if(e.status===404)say('stop','The progress file is missing from your GitHub, or this key cannot open it. Connect again.');
+   else{pause=Date.now()+(e.wait*1e3||(e.status===403||e.status===429?3e5:2e4));say('wait',navigator.onLine?'GitHub did not answer. It will try again by itself.':'You are offline. Marks are saved here and will sync when you are back.')}}}
+ function now(){if(busy){again=true;return busy}clearTimeout(timer);timer=0;return busy=round().finally(()=>{busy=null;if(again){again=false;soon()}})}
+ // at most one save every 8 seconds, which keeps well inside GitHub's hourly limit
+ function soon(){if(timer||!auth()||state==='stop')return;timer=setTimeout(()=>{timer=0;now()},Math.max(8e3,pause-Date.now()))}
+ // the page is closing or hidden with unsent marks: send them in one step. The next full sync repairs any clash.
+ function flush(){const a=auth(),body=a&&seen&&pack(merge(seen,local()));if(body&&body.length<6e4){clearTimeout(timer);timer=0;call('/'+a.id,a.token,{method:'PATCH',body,keepalive:true}).then(()=>{when=Date.now()},()=>soon())}else now()}
+ // text is either a new GitHub key, or the code copied from the other computer
+ async function connect(text){text=text.trim();const c=text.match(/^uav1\.([0-9a-f]{20,64})\.([\w-]{20,255})$/);let token=c?c[2]:text,id=c?c[1]:'',made=false;
+  if(!/^(github_pat_|ghp_)\w{20,}$/.test(token))throw Error('That does not look like a GitHub key or a code from your other computer.');
+  try{if(id)await call('/'+id,token);
+   else{id=(await call('?per_page=100',token)).find(g=>g.files?.[FILE])?.id;
+    if(!id){id=(await call('',token,{method:'POST',body:JSON.stringify({description:'Revision progress',public:false,...JSON.parse(pack(local()))})})).id;made=true}}}
+  catch(e){throw Error(e.status===401?'GitHub did not accept that key. Copy it again, all of it.':e.status===403||e.status===404?'That key cannot save gists. Make a new one with the link above.':'Could not reach GitHub. Check the connection and try again.')}
+  LS.setItem(AUTH,JSON.stringify({token,id}));pause=0;await now();return made}
+ const off=()=>{LS.removeItem(AUTH);say('off')},code=()=>{const a=auth();return a?`uav1.${a.id}.${a.token}`:''};
+ const text=()=>({off:'Sync is off',busy:when?'Synced':'Syncing',on:'Synced',wait:'Waiting to sync',stop:'Sync needs attention'})[state];
+ addEventListener('DOMContentLoaded',()=>{if(auth())now()});
+ document.addEventListener('visibilitychange',()=>{if(!auth()||state==='stop')return;if(!document.hidden)now();else if(timer)flush()});
+ addEventListener('online',()=>{pause=0;if(auth())now()});
+ setInterval(()=>{if(!document.hidden&&auth()&&state!=='stop'&&!timer&&Date.now()>pause)now()},45e3);
+ return {stamp,local,merge,apply,tidy,flat,ok,now,connect,off,code,text,get state(){return state},get why(){return why},get when(){return when}}
+})();
 document.addEventListener('DOMContentLoaded',()=>{
  const k=document.body.dataset.paper;if(!k)return;
  // ---- panel beside the sheet: jump list, plus the clock (paper) or the total (mark scheme)
  let sec='A';const qs=$$('.sheet h2,.sheet .qq').reduce((r,e)=>{if(e.matches('h2')){if(/Section B/.test(e.textContent))sec='B'}else{const h=$('h3',e),n=h.textContent.match(/\d+/)[0],w=(h.textContent.match(/(\d+)%/)||[0,10])[1];e.id=sec+n;r.push({e,id:sec+n,sec,n,w:+w})}return r},[]);
  const scheme=!!$('.score'),C=2*Math.PI*52;
  const side=document.createElement('aside');side.className='beside';
- side.innerHTML=`<svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="0 ${C}"/>${scheme?'':'<path d="M60 105v14"/>'}<text x="60" y="${scheme?62:66}">0</text>${scheme?'<text class="sm" x="60" y="80">exam mark</text>':''}</svg>`+
-  ['A','B'].map(s=>`<h2>Section ${s}</h2><div class="list">${qs.filter(q=>q.sec===s).map(q=>`<div data-q="${q.id}">${scheme?'':`<input type="checkbox" aria-label="Answered ${q.id}">`}<a href="#${q.id}">Question ${q.n}</a><span>${scheme?'':q.w+'%'}</span></div>`).join('')}</div>`).join('')+(scheme?'':'<p>Tick a question when you have answered it.</p>');
+ side.innerHTML=`<svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="0 ${C}"/><g class="hand"><circle class="dot" cx="60" cy="8" r="5"/></g>${scheme?'':'<path d="M60 105v14"/>'}<text x="60" y="${scheme?62:66}">0</text>${scheme?'<text class="sm" x="60" y="80">exam mark</text>':''}</svg>`+
+  ['A','B'].map(s=>`<h2>Section ${s}</h2><div class="list">${qs.filter(q=>q.sec===s).map(q=>`<div data-q="${q.id}">${scheme?'':`<input type="checkbox" aria-label="Answered ${q.id}">`}<a href="#${q.id}">Question ${q.n}</a><span>${scheme?'':q.w+'%'}</span></div>`).join('')}</div>`).join('')+(scheme?'':'<p class="tk"></p><div class="ans"><i></i></div>');
  document.body.append(side);document.body.classList.add('has-side');
- const ring=(f,t)=>{$('.arc',side).setAttribute('stroke-dasharray',`${Math.max(0,Math.min(1,f))*C} ${C}`);$('text',side).textContent=t};
- if(!scheme){let tick;try{tick=JSON.parse(UAV.get('ticks.'+k,'{}'))}catch(e){tick={}}
-  $$('input',side).forEach(i=>{const q=i.parentNode.dataset.q;i.checked=!!tick[q];i.onchange=()=>{tick[q]=i.checked;UAV.set('ticks.'+k,JSON.stringify(tick))}})}
+ // the ring fills from empty when the page opens
+ let first=true;const ring=(f,t)=>{f=Math.max(0,Math.min(1,f));$('text',side).textContent=t;const go=()=>{$('.arc',side).setAttribute('stroke-dasharray',`${f*C} ${C}`);$('.hand',side).style.transform=`rotate(${360*f}deg)`};if(first){first=false;requestAnimationFrame(()=>requestAnimationFrame(go))}else go()};
+ // always read the saved copy before writing, because a sync may have changed it since the page opened
+ if(!scheme){const bx=$$('input',side),show=()=>{const t=UAV.obj('ticks.'+k);bx.forEach(i=>i.checked=t[i.parentNode.dataset.q]===true);tally()},tally=()=>{const d=bx.filter(i=>i.checked).length;$('.tk',side).textContent=d?`${d} of ${bx.length} answered`:'Tick a question when you have answered it.';$('.ans i',side).style.transform=`scaleX(${d/bx.length})`};
+  bx.forEach(i=>i.onchange=()=>{const t=UAV.obj('ticks.'+k),q=i.parentNode.dataset.q;i.checked?t[q]=true:delete t[q];UAV.set('ticks.'+k,JSON.stringify(t));tally()});show();addEventListener('storage',show)}
  const spy=new IntersectionObserver(es=>es.forEach(x=>{const r=$(`[data-q="${x.target.id}"]`,side);r.classList.toggle('here',x.isIntersecting)}),{rootMargin:'-20% 0px -65% 0px'});qs.forEach(q=>spy.observe(q.e));
 
  // ---- 90 minute clock. The start time is saved, so closing the page does not lose it.
  const c=$('.clock');
  if(c){const T=90*60,key='clock.'+k,st=()=>{try{return JSON.parse(UAV.get(key,'null'))||{used:0,from:0}}catch(e){return {used:0,from:0}}};
   const used=s=>s.used+(s.from?(Date.now()-s.from)/1000:0),b=$('.start');
-  const draw=()=>{const s=st(),u=used(s),l=Math.max(0,Math.ceil(T-u));c.textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;document.body.classList.toggle('over',u>=T);
+  const draw=()=>{const s=st(),u=used(s),l=Math.max(0,Math.ceil(T-u));c.textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;document.body.classList.toggle('over',u>=T);document.body.classList.toggle('late',l<=600);document.body.classList.toggle('going',!!s.from);
    ring(l/T,c.textContent);b.textContent=s.from?'Pause':u?'Resume':'Start the clock';$('.reset').hidden=!u;
    $('.phase').textContent=u>=T?'Time is up. Stop writing and mark it.':!u?'90 minutes, 45 for each section':u<T/2?`Section A, ${Math.ceil((T/2-u)/60)} min left`:'You should be on Section B'};
   b.onclick=()=>{const s=st();UAV.set(key,JSON.stringify(s.from?{used:used(s),from:0}:{used:s.used,from:Date.now()}));draw()};
   $('.reset').onclick=()=>{UAV.set(key,'{"used":0,"from":0}');draw()};draw();setInterval(draw,500)}
  // ---- marks typed into the mark scheme
  const ins=$$('.score input');
- if(ins.length){let m;try{m=JSON.parse(UAV.get('paper.'+k,'{}'))}catch(e){m={}}
+ if(ins.length){
   const draw=()=>{const say=x=>x===null?'not marked':x,left=ins.filter(i=>i.value==='').length,f=s=>{const v=ins.filter(i=>i.dataset.s===s&&i.value!=='');return v.length?v.reduce((a,i)=>a+ +i.value,0):null},A=f('A'),B=f('B');ring(((A||0)+(B||0))/200,left?'':(A+B)/2+'%');$('.ring .sm').textContent=left?`${left} to mark`:'exam mark';
    ins.forEach(i=>{const r=$(`[data-q="${i.dataset.s+i.dataset.n}"]`,side),v=i.value;$('span',r).textContent=v===''?`/ ${i.max}`:`${v} / ${i.max}`;r.classList.toggle('low',v!==''&&+v<.7*i.max);r.classList.toggle('ok',v!==''&&+v>=.7*i.max)});
    $('.phase').textContent=A===null&&B===null?'Type your marks under each question to get a total':`Section A ${say(A)}, Section B ${say(B)}. `+(left?`${left} still to mark`:`Exam mark ${(A+B)/2}%`)};
-  ins.forEach(i=>{const id=i.dataset.s+i.dataset.n;if(m[id]!=null)i.value=m[id];
-   i.oninput=()=>{if(i.value!==''){const v=Math.min(+i.max,Math.max(0,+i.value));if(v!==+i.value)i.value=v}i.value===''?delete m[id]:m[id]=+i.value;UAV.set('paper.'+k,JSON.stringify(m));draw()}});draw()}
+  const show=()=>{const m=UAV.obj('paper.'+k);ins.forEach(i=>{const v=m[i.dataset.s+i.dataset.n];if(i!==document.activeElement)i.value=typeof v==='number'?v:''});draw()};
+  ins.forEach(i=>{const id=i.dataset.s+i.dataset.n;
+   i.oninput=()=>{if(i.value!==''){const v=Math.min(+i.max,Math.max(0,+i.value));if(v!==+i.value)i.value=v}const m=UAV.obj('paper.'+k);i.value===''?delete m[id]:m[id]=+i.value;UAV.set('paper.'+k,JSON.stringify(m));draw()}});show();addEventListener('storage',show)}
 });
-</script></head><body data-paper="6"><svg class="defs" aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b" stroke="none"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2471a3" stroke="none"/></marker></defs></svg><div class="pbar"><a href="index.html">All papers</a><a href="Paper_6.html">Question paper</a><a href="Paper_6_Solutions.pdf">PDF</a><span class="sp"></span><span class="phase"></span><button class="themebtn">Dark mode</button></div><div class="sheet ">
+</script></head><body data-paper="6"><svg class="defs" aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b" stroke="none"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2471a3" stroke="none"/></marker></defs></svg><div class="pbar"><a href="index.html">All papers</a><a href="Paper_6.html">Question paper</a><a href="Paper_6_Solutions.pdf">PDF</a><span class="sp"></span><span class="phase"></span><a class="syncchip" href="../index.html#sync">Sync is off</a><button class="themebtn">Dark mode</button></div><div class="sheet ">
 <div class="top"><span>Practice material, not an official paper</span><span>Practice Paper 6: mark scheme</span></div><h1>Practice Paper 6: mark scheme</h1><p class="note">Blue numbers are the marks for each point, in % of the section. Mark yourself strictly: no mark for an answer you only thought of.<br>Section A and Section B are each out of 100. Your exam mark is their average.</p>
 <h2>Section A</h2>
 <div class="qq"><h3>Question 1 <span class="meta">10% &nbsp; more practice: Pack <a href="../Pack_T4.html">4</a></span></h3><p>$\lambda t=6$ for A, $R_A=0.00248$; $\lambda t=3$ for B, $R_B=0.0498$. <span class="m">[2]</span><br>Standby pair of A: $R_C=0.85\,e^{-6}(1+6)=0.0147$. <span class="m">[2]</span><br>In series with B: $R_D=R_CR_B=7.34\times10^{-4}$. <span class="m">[1]</span><br>Lower branch: $R_E=R_A^2=6.14\times10^{-6}$. <span class="m">[1]</span><br>Parallel: $R_F=1-(1-R_D)(1-R_E)=7.40\times10^{-4}$. <span class="m">[2]</span><br>In series with the last B: $R=R_FR_B=\mathbf{3.69\times10^{-5}}$. <span class="m">[2]</span></p><label class="score">Your mark <input type="number" min="0" max="10" step="0.5" data-s="A" data-n="1"> out of 10</label></div>
