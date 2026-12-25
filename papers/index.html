@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Practice questions, worked solutions and timed papers for a UAV systems engineering module."><title>Practice papers</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f4c81'/%3E%3Cg transform='translate(21 20) rotate(-45)' fill='%23fff'%3E%3Cpath d='M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z'/%3E%3C/g%3E%3C/svg%3E"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&amp;family=B612:wght@400;700&amp;display=swap"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><style>/* Look: aeronautical chart. Chart blue and airspace magenta for controls, elevation colours for the five levels. */
+:root{
+ --ground:#e6eff2;--card:#fff;--ink:#10273c;--mut:#4f6577;--line:#c3d3db;--soft:#f1f6f8;
+ --blue:#0f4c81;--link:#0f5a9c;--mag:#b0186b;--hero:#0f4c81;--heroink:#fff;
+ --e:#2f8f5b;--m:#e0b01c;--x:#e07a1f;--h:#b9382c;--v:#6f3a96;--t:#2b7fb8;
+ --fg:var(--ink);--bg:var(--ground);
+ --body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",Roboto,sans-serif;--head:B612,"Atkinson Hyperlegible Next","Segoe UI",sans-serif}
+:root[data-theme=dark]{
+ --ground:#0f2031;--card:#182d42;--ink:#e6eff5;--mut:#a3b8c8;--line:#31495f;--soft:#13273a;
+ --blue:#2d78b8;--link:#8cc4f2;--mag:#f27db7;--hero:#143a5c;
+ --e:#4fb67f;--m:#e8c04a;--x:#ee944a;--h:#e0695d;--v:#a778cf;--t:#5aa9dc;color-scheme:dark}
+.lv1{--lv:var(--e);--on:#fff}.lv2{--lv:var(--m);--on:#10273c}.lv3{--lv:var(--x);--on:#10273c}.lv4{--lv:var(--h);--on:#fff}.lv5{--lv:var(--v);--on:#fff}.lvt{--lv:var(--t);--on:#fff}
+:root[data-theme=dark] :is(.lv1,.lv2,.lv3,.lv4,.lv5,.lvt){--on:#0b1a28}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.62 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3,.head{font-family:var(--head);line-height:1.25;text-wrap:balance}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px;border-radius:4px}
+button,select,input{font:inherit;font-size:15px;color:var(--ink)}
+button,.btn{display:inline-block;padding:7px 13px;border:1.5px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;text-decoration:none;color:var(--ink);line-height:1.35}
+button:hover,.btn:hover{border-color:var(--link);color:var(--link)}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.go{background:var(--mag);border-color:var(--mag);color:#fff;font-weight:600}.go:hover{background:var(--mag);border-color:var(--ink);color:#fff}
+:root[data-theme=dark] .go{color:#1c0a14}
+select,input{padding:7px 9px;border:1.5px solid var(--line);background:var(--card);border-radius:6px}
+.katex{font-size:1.1em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+
+/* sidebar */
+nav.side{position:fixed;inset:0 auto 0 0;width:272px;overflow:auto;padding:20px 14px 28px;background:var(--card);border-right:1px solid var(--line);font-size:15px;line-height:1.4;z-index:5}
+nav.side a{display:flex;justify-content:space-between;gap:8px;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:5px}
+nav.side a:hover{background:var(--soft);color:var(--link)}
+nav.side .l1{font-weight:600;margin-top:8px}nav.side .l2{padding-left:20px;color:var(--mut);font-size:14px}
+nav.side .top{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+nav.side .lev{margin-top:2px;position:relative;padding-left:26px;font-weight:600}
+nav.side .lev::before{content:"";position:absolute;left:9px;top:11px;width:10px;height:10px;background:var(--lv);border-radius:2px}
+nav.side .n{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums}
+nav.side .tools{display:flex;gap:6px;flex-wrap:wrap;margin:16px 8px 0}nav.side .tools button{font-size:14px;padding:5px 10px}
+.menu{display:none;position:fixed;right:14px;bottom:14px;z-index:6;background:var(--blue);border-color:#fff;color:#fff;padding:10px 18px;font-weight:600;box-shadow:0 3px 14px #0005}
+
+/* pack header with the flight profile */
+main{margin-left:272px;padding:0 0 90px}
+.hero{--artmag:#ff8ec6;--artbg:var(--hero);background:var(--hero);color:var(--heroink);padding:30px var(--gut) 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}.hero .art{width:300px;height:150px}.hero :is(.prof,.legs){grid-column:1/-1}
+main{--gut:max(44px,(100% - 1376px)/2)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;padding:0 var(--gut)}@media(min-width:1700px){.work{grid-template-columns:minmax(0,1fr) 380px}}
+.hero h1{font-size:clamp(25px,3.1vw,38px);margin:0 0 6px;max-width:26ch;font-weight:700}
+.hero p{margin:0;opacity:.88;max-width:62ch}
+.prof{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.prof .fill{transition:width 1s .25s cubic-bezier(.3,.7,.2,1)}
+.legs{display:grid;gap:4px;font-size:14px;line-height:1.3}
+.legs a{color:#fff;text-decoration:none;padding:4px 2px 6px;border-top:4px solid var(--lv)}
+.legs a:hover b{text-decoration:underline}.legs b{display:block;font-family:var(--head)}
+.legs span{opacity:.85;font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px var(--gut);background:var(--card);border-bottom:1px solid var(--line)}
+.seg{display:inline-flex}.seg button{border-radius:0;margin-left:-1.5px}.seg button:first-child{border-radius:6px 0 0 6px;margin:0}.seg button:last-child{border-radius:0 6px 6px 0}
+.bar input[type=search]{width:170px}.bar .sp{flex:1}
+.bar .where{font-family:var(--head);font-weight:700}.bar .clock{font-family:var(--head);font-variant-numeric:tabular-nums;min-width:4.6em}
+.bar .only{display:none}body.focus .bar .only{display:inline-block}body.focus .bar .list{display:none}
+
+/* reading column */
+.col{min-width:0}
+.guide>h1{font-size:30px;margin:52px 0 10px}
+.col h2{font-size:22px;margin:38px 0 10px}.col h3{font-size:18px;margin:26px 0 6px}
+.col p{margin:10px 0}.guide>p,.guide>ul{max-width:78ch}
+ul{padding-left:22px;margin:8px 0}li{margin:5px 0}li::marker{color:var(--mag)}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+[id]{scroll-margin-top:74px}
+.box{background:var(--card);border:1.5px solid var(--c,var(--line));border-radius:8px;margin:22px 0;padding:0 22px 14px;overflow:hidden}
+.boxt{font-family:var(--head);font-weight:700;font-size:18px;line-height:1.35;margin:0 -22px 12px;padding:11px 22px;background:var(--c,var(--soft));color:var(--on2,var(--ink))}
+.box.key{--c:var(--blue);--on2:#fff}
+.box.worked{--c:color-mix(in srgb,var(--t) 24%,var(--card))}
+.box.trap{--c:var(--m);--on2:#10273c}
+.tw{overflow-x:auto;margin:14px 0}
+table.tb{border-collapse:collapse;font-size:16px;line-height:1.45;background:var(--card)}
+table.tb :is(td,th){border:1px solid var(--line);padding:6px 12px;text-align:center;font-weight:400;min-width:38px}
+table.tb.hd{border-bottom:2px solid var(--blue)}
+table.tb.hd th{font-weight:700;background:var(--soft);border-bottom:2px solid var(--blue);vertical-align:bottom}
+table.tb.hd :is(td,th):first-child,table.tb.txt :is(td,th){text-align:left}
+table.tb .dg{background:color-mix(in srgb,var(--t) 22%,var(--card))}
+
+/* level banner */
+.level{scroll-margin-top:76px;display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:end;background:var(--lv);color:var(--on);border-radius:8px;padding:18px 24px 16px;margin:64px 0 20px}
+.level h1{font-size:27px;margin:0}.level p{margin:0;grid-column:1}.level .cnt{font-family:var(--head);font-size:20px;font-weight:700;grid-row:1;grid-column:2;font-variant-numeric:tabular-nums}
+.level .meter{grid-column:1/-1;height:6px;background:color-mix(in srgb,var(--on) 28%,transparent);margin-top:10px;border-radius:3px;overflow:hidden}
+.level .meter i{display:block;height:100%;background:var(--on);width:0;transition:width .5s}
+
+/* question */
+.q{display:grid;grid-template-columns:66px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:8px;margin:16px 0;overflow:hidden}
+.qn{background:color-mix(in oklab,var(--lv) 17%,var(--card));box-shadow:inset 5px 0 var(--lv);color:var(--ink);font:700 20px/1.2 var(--head);text-align:center;padding:19px 0;text-decoration:none;position:relative}
+.qn small{display:block;font:400 13px/1.3 var(--body);margin-top:8px}
+.q[data-mark="1"] .qn{background:var(--lv);color:var(--on)}
+.q[data-mark="2"] .qn{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--lv) 45%,var(--card)) 0 7px,color-mix(in srgb,var(--lv) 18%,var(--card)) 7px 14px)}
+.qc{padding:15px 24px 14px;min-width:0}
+.qc p:first-child{margin-top:2px}
+.tag{display:inline-block;font-size:14px;color:var(--mut);background:var(--soft);border-radius:4px;padding:1px 8px;margin:0 6px 4px 0}
+.sub{display:grid;grid-template-columns:2.1em minmax(0,1fr);margin:7px 0}.sub>b{font-weight:600;color:var(--mut)}
+.q summary{display:inline-block;list-style:none;cursor:pointer;font-weight:600;font-size:16px;color:var(--link);border:1.5px solid currentColor;border-radius:6px;padding:5px 13px;margin-top:8px}
+summary::-webkit-details-marker{display:none}.q summary:hover{background:var(--soft)}
+.q summary::after{content:"Show solution"}.q details[open]>summary::after{content:"Hide solution"}
+.sol{margin-top:12px;background:color-mix(in srgb,var(--lv) 8%,var(--card));border-top:2px solid var(--lv);padding:8px 18px 10px;border-radius:0 0 6px 6px}
+.act{font-size:15px;color:var(--mut)}
+.act .mk{display:none;margin-top:12px;gap:8px;align-items:center;flex-wrap:wrap}details[open]~.act .mk,.q[data-mark] .act .mk{display:flex}
+.act button[data-m="1"][aria-pressed=true]{background:var(--e);border-color:var(--e)}.act button[data-m="2"][aria-pressed=true]{background:var(--h);border-color:var(--h)}
+:root[data-theme=dark] .act button[aria-pressed=true]{color:#0b1a28}
+.q:focus{outline:none}.q.hit{outline:3px solid var(--mag);outline-offset:3px}
+.fig{margin:14px 0;overflow-x:auto}.fig svg{max-width:100%;height:auto;color:var(--ink)}
+.defs{position:absolute;width:0;height:0;color:var(--ink)}
+@media screen{
+ .fig [fill="white"]{fill:var(--card)}
+ :root[data-theme=dark] :is(.fig,.defs) [fill="#c0392b"]{fill:#ff8a7c}:root[data-theme=dark] :is(.fig,.defs) [stroke="#c0392b"]{stroke:#ff8a7c}
+ :root[data-theme=dark] :is(.fig,.defs) [fill="#2471a3"]{fill:#7cc0f0}:root[data-theme=dark] :is(.fig,.defs) [stroke="#2471a3"]{stroke:#7cc0f0}}
+.none{display:none;padding:40px 0;font-size:18px}
+
+/* right-hand panel: question map and key results */
+.panel{position:sticky;top:59px;align-self:start;height:calc(100vh - 59px);overflow:auto;padding:22px 2px 30px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.panel h2,.ref>summary{font:700 18px/1.3 var(--head);margin:0 0 12px}
+.map{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px 13px}
+.map .row+.row{margin-top:11px}.map a{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);text-decoration:none;margin-bottom:4px}.map a:hover{color:var(--link)}
+.cells{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.cells button{aspect-ratio:1;padding:0;border:0;border-radius:3px;background:color-mix(in srgb,var(--lv) 24%,var(--card));transition:transform .12s,background .25s}
+.cells button:hover{transform:scale(1.45)}.cells .m1{background:var(--lv)}.cells .m2{background:repeating-linear-gradient(135deg,var(--lv) 0 2.5px,color-mix(in srgb,var(--lv) 24%,var(--card)) 2.5px 5px)}
+.cells .off{opacity:.25}.cells .now{outline:2px solid var(--ink);outline-offset:1.5px}
+.map .key{font-size:13.5px;color:var(--mut);margin:13px 0 0;display:flex;align-items:center;gap:6px}.key i{width:11px;height:11px;border-radius:2px;background:var(--m);margin-left:8px}.key i:first-child{margin:0}.key .k0{background:color-mix(in srgb,var(--m) 24%,var(--card))}.key .k2{background:repeating-linear-gradient(135deg,var(--m) 0 2.5px,transparent 2.5px 5px)}
+.ref{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:15px;line-height:1.5}
+.ref>summary{cursor:pointer;list-style:none;margin:0;display:flex;justify-content:space-between}.ref>summary::after{content:"Show";font:400 14px var(--body);color:var(--link)}.ref[open]>summary::after{content:"Hide"}
+.refin{margin-top:8px}.refin p{margin:7px 0}.refin .katex{font-size:1.02em}.refin ul{padding-left:18px}
+@media(max-width:1299px){.panel{display:none}.work{grid-template-columns:minmax(0,920px);justify-content:center}}
+
+/* drawings and motion */
+.art{color:inherit;overflow:visible;flex:none}
+.topics .pic{width:150px;padding-right:0}.topics .pic .art{display:block;width:126px;height:63px;color:var(--ink);--artmag:var(--mag);--artbg:var(--ground);stroke-width:3.4}
+@view-transition{navigation:auto}
+@media screen and (prefers-reduced-motion:no-preference){
+ .spin{animation:spin .9s linear infinite}.spin.rev{animation-direction:reverse}
+ .topics .art :is(.spin,.flap,.bob,.wave,.ping,.march,.flow){animation-play-state:paused}.topics tr:hover .art *{animation-play-state:running}
+ .bob{animation:bob 4s ease-in-out infinite alternate}.flap{animation:flap .5s ease-in-out infinite alternate}
+ .wave{animation:wave 2.4s calc(var(--i)*.3s) ease-out infinite}.ping{animation:ping 4.8s calc(var(--i)*.8s) ease-in-out infinite}.march{animation:march 1.6s linear infinite}
+ .hero .draw{stroke-dasharray:1;animation:draw 2.2s .3s cubic-bezier(.5,0,.2,1) both}
+ .flow{offset-path:path("M14 90H65L104 50V36H204V90H346");animation:flow 3.6s linear infinite}
+ .patrol{offset-path:path("M640 60C700 -40 900 -60 1040 0S1130 60 1000 70S600 170 640 60Z");offset-rotate:0deg;animation:flow 46s linear infinite}
+ .q.cur.next{animation:slide .26s cubic-bezier(.2,.7,.2,1)}.q.cur.back{animation:slide .26s cubic-bezier(.2,.7,.2,1);--from:-26px}
+ .qn.pop{animation:pop .38s cubic-bezier(.2,.8,.3,1.3)}.q{transition:border-color .2s}.q:hover{border-color:color-mix(in srgb,var(--lv) 60%,var(--line))}
+ .leg .strip i{transform-origin:bottom;transition:transform .25s cubic-bezier(.2,.8,.3,1.2);transition-delay:calc(var(--s,0)*28ms)}.leg:hover .strip i{transform:scaleY(1.22)}
+ .leg,.more a,button,.btn{transition:border-color .16s,background .16s,color .16s,transform .16s}.leg:hover,.more a:hover{transform:translateY(-2px)}button:active,.btn:active{transform:scale(.97)}
+ .home.intro .wp{animation:wpin .5s calc(.25s + var(--i)*.19s) cubic-bezier(.2,.8,.3,1.25) backwards;transform-box:view-box}
+ .home.intro .rev{stroke-dasharray:1;animation:draw 1.9s .3s linear both}
+ .wp .hal,.wp .arc{transition:transform .2s;transform-box:fill-box}.wp .hal{transform-origin:center}.wp:hover .hal{transform:scale(1.14)}
+ @supports (interpolate-size:allow-keywords){.q details{interpolate-size:allow-keywords}.q details::details-content{height:0;overflow:clip;transition:height .28s cubic-bezier(.3,.7,.2,1),content-visibility .28s allow-discrete}.q details[open]::details-content{height:auto}.still .q details::details-content{transition:none}}
+}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{to{transform:translateY(-7px)}}@keyframes flap{from{transform:rotate(16deg)}to{transform:rotate(-24deg)}}
+@keyframes wave{0%{opacity:.15}35%{opacity:1}100%{opacity:.15}}@keyframes ping{0%,70%,100%{opacity:.55}12%{opacity:1}}@keyframes march{to{stroke-dashoffset:-24}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes flow{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes wpin{from{opacity:0;transform:scale(.4)}}@keyframes slide{from{opacity:.2;transform:translateX(var(--from,26px))}}@keyframes pop{from{transform:scale(.7)}}
+
+/* one question at a time */
+body.focus :is(.hero,.guide,.level,.q:not(.cur)){display:none}
+body.focus .menu{display:none}.home .chart .wrap{padding-top:26px}
+body.focus .q.cur{margin-top:28px;font-size:19px}
+.keys{display:none;color:var(--mut);font-size:15px}body.focus .keys{display:block}
+kbd{font:600 13px var(--body);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--card);color:var(--ink)}
+
+/* home page */
+.home main{margin:0}.home .wrap{max-width:1480px;margin:0 auto;padding:0 40px}
+.chart{background:var(--sea);--sea:#cfe3ea;--l1:#dbe8c4;--l2:#ece2ab;--l3:#e6c98a;--ct:#a88a4f;--ci:#10273c;--gr:#8fb0bf;overflow:hidden;border-bottom:3px solid var(--blue)}
+:root[data-theme=dark] .chart{--sea:#12304a;--l1:#1f4540;--l2:#3b4a34;--l3:#54492f;--ct:#8a7a52;--ci:#e6eff5;--gr:#2c5470}
+.chart .wrap{position:relative;padding-top:26px}.chart :is(h1,.lead){position:relative;z-index:1}
+.chart h1{font-size:clamp(28px,4.2vw,50px);margin:0;color:var(--ci);max-width:15ch;letter-spacing:-.01em}
+.chart .lead{color:var(--ci);max-width:38ch;margin:10px 0 0;font-size:18px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}@media(min-width:1100px){.chart svg{margin-top:-96px}}
+.chart .wp{cursor:pointer}.chart .wp text{fill:var(--ci)}.chart .wp:hover text{text-decoration:underline}.chart .wp:focus-visible{outline:none}.chart .wp:focus-visible .hal{stroke:var(--mag);stroke-width:4}
+.stat{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.stat b{font-family:var(--head);font-size:21px}.stat label{display:flex;gap:8px;align-items:center}
+.topics{border-collapse:collapse;width:100%;margin:10px 0 30px}
+.topics th{font-family:var(--head);text-align:left;padding:14px 12px 8px;border-bottom:2px solid var(--blue)}
+.topics td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.topics .no{font:700 25px var(--head);color:var(--mag);width:52px}.topics .nm{font-size:18px;font-weight:600;line-height:1.35}
+.leg{display:block;width:100%;min-width:210px;color:var(--ink);text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:9px 13px}
+.leg:hover{border-color:var(--link)}.leg .r{display:flex;justify-content:space-between;font-size:15px}.leg .r b{color:var(--link)}.leg .r span{font-variant-numeric:tabular-nums;color:var(--mut)}
+.strip{display:flex;gap:2px;height:24px;margin-top:6px;align-items:flex-end}.strip i{flex:1;background:color-mix(in srgb,var(--lv) 36%,var(--card));height:var(--ht);position:relative;border-radius:1px;overflow:hidden}
+.strip i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:var(--lv)}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 36px}
+.more a{display:block;color:var(--ink);text-decoration:none;padding:18px 20px;border-radius:8px;background:var(--card);border:1.5px solid var(--line)}
+.more a:first-child{background:var(--blue);border-color:var(--blue);color:#fff}.more a:hover{border-color:var(--mag)}.more b{display:block;font:700 19px/1.3 var(--head);margin-bottom:4px}
+.home h2{font-size:25px;margin:36px 0 10px}.redo{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.redo a{background:var(--card);border:1.5px solid var(--h);border-radius:5px;padding:3px 10px;text-decoration:none;color:var(--ink);font-size:15px}
+.home .read{columns:2 420px;column-gap:64px;border-top:1px solid var(--line);margin-top:34px;padding-top:10px}.read section{break-inside:avoid}.read p,.read li{max-width:74ch}.home .read h1{font-size:28px;margin:34px 0 8px}
+.home .foot{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 60px}
+.home .hero .wrap{position:relative}.papers .hero{display:block;padding:44px 0 34px}.papers .hero .corner{top:0}
+.papers .topics td{padding:16px 12px}.papers .get{white-space:nowrap}.papers .get .btn{white-space:nowrap}.papers .get .btn{margin-bottom:6px}.fmt{color:var(--mut);font-size:15px}
+.papers :is(.a,.b,.avg){font:700 19px var(--head);font-variant-numeric:tabular-nums}.papers .avg.no-mark{font:400 15px var(--body);color:var(--mut)}.papers .weak{font-size:15px;max-width:150px}
+.papers .wrap>ul,.papers .wrap>p{max-width:76ch}.papers .wrap>.tw .tb td{font-size:14.5px}
+.corner{position:absolute;right:32px;top:26px;z-index:2}
+
+@media(max-width:1000px){
+ nav.side{transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 40px #0006}body.nav nav.side{transform:none}
+ .menu{display:inline-block}main{margin:0}.hero{padding:22px 18px 14px}.bar{padding:9px 18px}.work{padding:0 18px}.hero .art,.topics .pic{display:none}.home .wrap{padding:0 18px}.corner{right:18px;top:18px}
+ .more{grid-template-columns:1fr}.legs{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:700px){
+ body{font-size:16.5px}.q{grid-template-columns:1fr}.qn{display:flex;gap:10px;align-items:baseline;justify-content:flex-start;padding:7px 16px;font-size:17px}.qn small{margin:0}.qc{padding:12px 16px}
+ .bar{position:static}.bar.list-only .sp{display:none}body.focus .bar{position:sticky}.bar .list input[type=search]{width:100%}.box{padding:0 15px 12px}.boxt{margin:0 -15px 10px;padding:10px 15px}.level{padding:14px 16px}
+ .topics thead{display:none}.topics tr{display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}.topics td{border:0;padding:4px 0}.topics td.s,.topics td.get{grid-column:1/-1}.papers .topics td{padding:4px 0}.papers .topics :is(.avg,.weak){grid-column:1/-1;max-width:none}.papers td.weak:not(:empty)::before{content:"Redo: "}.papers td:is(.a,.b):not(:empty)::before{font:400 15px var(--body)}.papers td.a:not(:empty)::before{content:'A '}.papers td.b:not(:empty)::before{content:'B '}
+ .chart .wp text.nm,.chart .wp text.pr{display:none}.chart h1{padding-right:70px}[id]{scroll-margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ :root,:root[data-theme=dark]{--ground:#fff;--card:#fff;--ink:#000;--mut:#444;--line:#bbb;--soft:#f3f3f3;color-scheme:light}
+ body{font-size:11pt}nav.side,.menu,.tally,.panel,.art,.bar,.act,summary,.prof,.legs,.keys,.level .meter{display:none!important}main{margin:0}.hero{background:none;color:#000;padding:0}.work{display:block;padding:0}
+ .q{break-inside:avoid}.level{break-after:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><script>// Shared by every page: theme, saved marks, maths.
+const UAV={key:'uavs.marks',
+ marks(){try{return JSON.parse(localStorage.getItem(this.key))||{}}catch(e){return {}}},
+ save(m){try{localStorage.setItem(this.key,JSON.stringify(m));return true}catch(e){return false}},
+ get(k,d){try{const v=localStorage.getItem('uavs.'+k);return v===null?d:v}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('uavs.'+k,v)}catch(e){}},
+ theme(t){document.documentElement.dataset.theme=t;this.set('theme',t)}};
+document.documentElement.dataset.theme=UAV.get('theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+const themeBtn=b=>{const f=()=>b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';f();b.onclick=()=>{UAV.theme(document.documentElement.dataset.theme==='dark'?'light':'dark');f()}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+document.addEventListener('DOMContentLoaded',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+ $$('.themebtn').forEach(themeBtn)});
+// Fly a number from a to b, then stop. Jumps straight to b when the person asked for less motion.
+const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fly(a,b,ms,draw){let on=true;if(CALM||document.hidden||a===b){draw(b);return()=>{}}const t0=performance.now(),e=x=>x<.5?2*x*x:1-(2-2*x)**2/2;
+ (function f(t){if(!on)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));draw(a+(b-a)*e(k));if(k<1)requestAnimationFrame(f)})(t0);return()=>{on=false}}
+// A small top-view UAV that points along +x.
+const PLANE='<path d="M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z"/>';
+document.addEventListener('DOMContentLoaded',()=>{
+ const paint=()=>{const all=[];$$('tr[data-paper]').forEach(r=>{let m;try{m=JSON.parse(UAV.get('paper.'+r.dataset.paper,'{}'))}catch(e){m={}}
+  const w=JSON.parse(r.dataset.w),sum=s=>{const k=Object.keys(m).filter(x=>x[0]===s);return k.length?k.reduce((a,x)=>a+m[x],0):null},A=sum('A'),B=sum('B');
+  $('.a',r).textContent=A??'';$('.b',r).textContent=B??'';const e=$('.avg',r);
+  if(A===null&&B===null){e.textContent='Not marked yet';e.classList.add('no-mark')}else if(Object.keys(m).length<Object.keys(w).length){e.textContent='Partly marked';e.classList.add('no-mark')}else{const v=(A+B)/2;e.textContent=v+'%';e.classList.remove('no-mark');all.push(v)}
+  $('.weak',r).textContent=Object.keys(m).filter(x=>m[x]<.7*w[x]).join(', ')});
+  $('.total').textContent=all.length?`${all.length} of 8 papers marked, average ${Math.round(all.reduce((a,b)=>a+b)/all.length)}%`:'8 papers, none marked yet'};
+ addEventListener('pageshow',paint);addEventListener('storage',paint);paint();
+});
+</script></head><body class="home papers"><main><header class="hero"><div class="wrap"><button class="themebtn corner">Dark mode</button><h1>Practice papers</h1><p>Eight new papers in the exam format. Start the clock on the page, or print the PDF.</p></div></header><div class="wrap"><div class="stat"><b class="total"></b><a href="../index.html">Topic packs</a><a href="Cram_Sheet.html">Last-day sheet</a><a href="Cram_Sheet.pdf">Last-day sheet to print</a></div><div class="tw"><table class="topics"><thead><tr><th colspan="2">Paper</th><th>Open</th><th>A</th><th>B</th><th>Exam mark</th><th>Redo</th></tr></thead><tbody><tr data-paper="1" data-w='{"A1": 10, "A2": 10, "A3": 10, "A4": 10, "A5": 10, "A6": 10, "A7": 10, "A8": 10, "A9": 10, "A10": 10, "B1": 50, "B2": 25, "B3": 25}'><td class="no">1</td><td><b class="nm">Closest to the 2026 paper. Octocopter long question, mine survey, fixed-wing control.</b><br><span class="fmt">Section B has three questions, as in 2026</span></td><td class="get"><a class="btn go" href="Paper_1.html">Question paper</a> <a class="btn" href="Paper_1_Solutions.html">Mark scheme</a><br><span class="fmt">Print: <a href="Paper_1.pdf">paper</a>, <a href="Paper_1_Solutions.pdf">scheme</a></span></td><td class="a"></td><td class="b"></td><td class="avg"></td><td class="weak"></td></tr><tr data-paper="2" data-w='{"A1": 10, "A2": 10, "A3": 10, "A4": 10, "A5": 10, "A6": 10, "A7": 10, "A8": 10, "A9": 10, "A10": 10, "B1": 25, "B2": 25, "B3": 25, "B4": 25}'><td class="no">2</td><td><b class="nm">Quadcopter simulation, X-quadcopter, planners and node count, L1 guidance.</b><br><span class="fmt">Section B has four questions, as in 2024 and 2025</span></td><td class="get"><a class="btn go" href="Paper_2.html">Question paper</a> <a class="btn" href="Paper_2_Solutions.html">Mark scheme</a><br><span class="fmt">Print: <a href="Paper_2.pdf">paper</a>, <a href="Paper_2_Solutions.pdf">scheme</a></span></td><td class="a"></td><td class="b"></td><td class="avg"></td><td class="weak"></td></tr><tr data-paper="3" data-w='{"A1": 10, "A2": 10, "A3": 10, "A4": 10, "A5": 10, "A6": 10, "A7": 10, "A8": 10, "A9": 10, "A10": 10, "B1": 50, "B2": 25, "B3": 25}'><td class="no">3</td><td><b class="nm">Hexacopter with gain design, A* search, obstacle avoidance and Dubins paths.</b><br><span class="fmt">Section B has three questions, as in 2026</span></td><td class="get"><a class="btn go" href="Paper_3.html">Question paper</a> <a class="btn" href="Paper_3_Solutions.html">Mark scheme</a><br><span class="fmt">Print: <a href="Paper_3.pdf">paper</a>, <a href="Paper_3_Solutions.pdf">scheme</a></span></td><td class="a"></td><td class="b"></td><td class="avg"></td><td class="weak"></td></tr><tr data-paper="4" data-w='{"A1": 10, "A2": 10, "A3": 10, "A4": 10, "A5": 10, "A6": 10, "A7": 10, "A8": 10, "A9": 10, "A10": 10, "B1": 25, "B2": 25, "B3": 25, "B4": 25}'><td class="no">4</td><td><b class="nm">Closest to the 2025 paper. Linearisation and emergency glide, quadplane, Dubins length, TECS.</b><br><span class="fmt">Section B has four questions, as in 2024 and 2025</span></td><td class="get"><a class="btn go" href="Paper_4.html">Question paper</a> <a class="btn" href="Paper_4_Solutions.html">Mark scheme</a><br><span class="fmt">Print: <a href="Paper_4.pdf">paper</a>, <a href="Paper_4_Solutions.pdf">scheme</a></span></td><td class="a"></td><td class="b"></td><td class="avg"></td><td class="weak"></td></tr><tr data-paper="5" data-w='{"A1": 10, "A2": 10, "A3": 10, "A4": 10, "A5": 10, "A6": 10, "A7": 10, "A8": 10, "A9": 10, "A10": 10, "B1": 50, "B2": 25, "B3": 25}'><td class="no">5</td><td><b class="nm">Fixed-wing long question (steady climb), GNC architecture, hybrid wing sizing.</b><br><span class="fmt">Section B has three questions, as in 2026</span></td><td class="get"><a class="btn go" href="Paper_5.html">Question paper</a> <a class="btn" href="Paper_5_Solutions.html">Mark scheme</a><br><span class="fmt">Print: <a href="Paper_5.pdf">paper</a>, <a href="Paper_5_Solutions.pdf">scheme</a></span></td><td class="a"></td><td class="b"></td><td class="avg"></td><td class="weak"></td></tr><tr data-paper="6" data-w='{"A1": 10, "A2": 10, "A3": 10, "A4": 10, "A5": 10, "A6": 10, "A7": 10, "A8": 10, "A9": 10, "A10": 10, "B1": 25, "B2": 25, "B3": 25, "B4": 25}'><td class="no">6</td><td><b class="nm">Flapping-wing robot, hexacopter simulation and tuning, A* with a bad heuristic, hand-launch sizing.</b><br><span class="fmt">Section B has four questions, as in 2024 and 2025</span></td><td class="get"><a class="btn go" href="Paper_6.html">Question paper</a> <a class="btn" href="Paper_6_Solutions.html">Mark scheme</a><br><span class="fmt">Print: <a href="Paper_6.pdf">paper</a>, <a href="Paper_6_Solutions.pdf">scheme</a></span></td><td class="a"></td><td class="b"></td><td class="avg"></td><td class="weak"></td></tr><tr data-paper="7" data-w='{"A1": 10, "A2": 10, "A3": 10, "A4": 10, "A5": 10, "A6": 10, "A7": 10, "A8": 10, "A9": 10, "A10": 10, "B1": 50, "B2": 25, "B3": 25}'><td class="no">7</td><td><b class="nm">Harder. Quadcopter from Euler&#x27;s equations to position control, RRT and waypoints, L1 on a circle.</b><br><span class="fmt">Section B has three questions, as in 2026</span></td><td class="get"><a class="btn go" href="Paper_7.html">Question paper</a> <a class="btn" href="Paper_7_Solutions.html">Mark scheme</a><br><span class="fmt">Print: <a href="Paper_7.pdf">paper</a>, <a href="Paper_7_Solutions.pdf">scheme</a></span></td><td class="a"></td><td class="b"></td><td class="avg"></td><td class="weak"></td></tr><tr data-paper="8" data-w='{"A1": 10, "A2": 10, "A3": 10, "A4": 10, "A5": 10, "A6": 10, "A7": 10, "A8": 10, "A9": 10, "A10": 10, "B1": 25, "B2": 25, "B3": 25, "B4": 25}'><td class="no">8</td><td><b class="nm">Hardest set. Tricopter, flapping-wing modelling, odometry and SLAM, all four Dubins paths.</b><br><span class="fmt">Section B has four questions, as in 2024 and 2025</span></td><td class="get"><a class="btn go" href="Paper_8.html">Question paper</a> <a class="btn" href="Paper_8_Solutions.html">Mark scheme</a><br><span class="fmt">Print: <a href="Paper_8.pdf">paper</a>, <a href="Paper_8_Solutions.pdf">scheme</a></span></td><td class="a"></td><td class="b"></td><td class="avg"></td><td class="weak"></td></tr></tbody></table></div><p class="fmt">Type your marks into a mark scheme and they show up here. Redo lists every question where you got under 70% of the marks.</p><div class="read"><section><h2 id="how-to-use-these-papers">How to use these papers</h2>
+<ul><li><strong>Papers 1, 3, 5 and 7</strong> follow the 2026 layout: Section B has one 50% question and two 25% questions. <strong>Papers 2, 4, 6 and 8</strong> follow 2024 and 2025: Section B has four 25% questions. You do not know which layout you will get, so practise both.</li><li><strong>Order:</strong> they get harder. Do 1 and 2 to find the format, 3 to 6 under timed conditions, and keep 7 and 8 for the last week.</li><li><strong>Time yourself:</strong> 90 minutes, closed book, calculator only. Aim for 45 minutes per section. In Section A that is four and a half minutes a question.</li><li><strong>Draw the diagrams</strong> on paper. About a third of the marks involve a sketch, and reading a diagram is not the same as producing one.</li><li><strong>Mark strictly</strong> with the scheme. Each point shows its marks. Then redo only the questions you dropped marks on, two days later.</li><li><strong>Fix the weak topic:</strong> each scheme heading names the topic pack to go back to.</li></ul>
+<p>The questions are new, and the marks inside each part are my own split. The real solution sheets give a mark per part and not per point, so treat the point marks as a guide.</p></section></div><h2>What each paper covers</h2><div class="tw"><table class="tb hd"><tr><th>Topic</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>P8</th></tr>
+<tr><td>Systems engineering, lifecycle, reviews</td><td>A4, A10</td><td></td><td>A3, A8</td><td>A3, A9</td><td>A3, A8</td><td>A3</td><td>A3, A8</td><td>A3</td></tr>
+<tr><td>UAS</td><td>A3</td><td>A1, A3, A8</td><td>A2, A9</td><td>A2, A7</td><td>A2</td><td>A4, A9</td><td>A2</td><td>A6</td></tr>
+<tr><td>Requirements, N², HoQ, trade-offs</td><td>A2, A5, A6, A8</td><td>A4, A5, A6, A7, A10</td><td>A4, A5, A6, A7, A10</td><td>A4, A5, A6, A9, A10</td><td>A4, A5, A6, A9</td><td>A2, A5, A6, A8, A10</td><td>A4, A5, A6, A8, A10</td><td>A2, A4, A5, A8, A10</td></tr>
+<tr><td>Reliability, risk, human factors</td><td>A1, A7, A9</td><td>A2, A9</td><td>A1</td><td>A1, A8</td><td>A1, A7, A10</td><td>A1, A7, A9</td><td>A1, A7, A9</td><td>A1, A7, A9</td></tr>
+<tr><td>Multirotors</td><td>B1</td><td>B1, B2</td><td>B1</td><td></td><td></td><td>B2</td><td>B1</td><td>B1</td></tr>
+<tr><td>Fixed-wing and VTOL</td><td>B3</td><td>B4</td><td>B3</td><td>B1, B2, B4</td><td>B1, B3</td><td>B4</td><td>B3</td><td>B4</td></tr>
+<tr><td>Planning, guidance, sensors</td><td>B2</td><td>B3, B4</td><td>B2, B3</td><td>B3, B4</td><td>B2</td><td>B3</td><td>B2, B3</td><td>B3, B4</td></tr>
+<tr><td>Flapping wings</td><td></td><td></td><td></td><td></td><td></td><td>B1</td><td></td><td>B2</td></tr></table></div></div></main></body></html>

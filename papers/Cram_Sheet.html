@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Practice questions, worked solutions and timed papers for a UAV systems engineering module."><title>Last-day sheet</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230f4c81'/%3E%3Cg transform='translate(21 20) rotate(-45)' fill='%23fff'%3E%3Cpath d='M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z'/%3E%3C/g%3E%3C/svg%3E"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&amp;family=B612:wght@400;700&amp;display=swap"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><style>/* Papers, mark schemes and the last-day sheet: a white sheet on a chart-coloured desk, in both themes. */
+:root{--ground:#d5e4ea;--barbg:#0f4c81;--mag:#b0186b;--body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;--head:B612,"Atkinson Hyperlegible Next","Segoe UI",sans-serif}
+:root[data-theme=dark]{--ground:#0f2031;--barbg:#143a5c}
+*{box-sizing:border-box}[hidden]{display:none!important}.defs{position:absolute;width:0;height:0}
+body{margin:0;background:var(--ground);color:#10273c;font:400 16px/1.55 var(--body)}
+.sheet{--card:#fff;--ink:#10273c;background:#fff;max-width:860px;margin:26px auto 70px;padding:46px 58px 54px;border-radius:3px;border-top:6px solid var(--mag)}
+.pbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--barbg);color:#fff;padding:10px 24px;font-size:15.5px}
+.pbar a{color:#fff;text-underline-offset:3px}.pbar .sp{flex:1}
+.pbar button{font:600 15px var(--body);padding:6px 13px;border:1.5px solid #ffffff80;border-radius:6px;background:transparent;color:#fff;cursor:pointer}.pbar button:hover{border-color:#fff}
+.pbar .start{background:#fff;color:#0f4c81;border-color:#fff}
+.clock{font:700 21px var(--head);font-variant-numeric:tabular-nums}.phase{opacity:.92}.over .clock,.over .phase{color:#ffd9a0}
+:focus-visible{outline:3px solid #f27db7;outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:#4f6577}
+h1,h2,h3{font-family:var(--head);line-height:1.28;text-wrap:balance}
+h1{font-size:28px;margin:30px 0 8px;text-align:center}h1.k{font-size:20px;margin-top:4px;color:var(--mag)}
+h2{font-size:23px;margin:38px 0 14px;color:#0f4c81;border-bottom:3px solid #0f4c81;padding-bottom:5px}
+h3{font-size:17px;margin:28px 0 6px}
+.rub{text-align:center;margin:14px 30px 8px;line-height:1.6}.note{font-size:14.5px;color:#4f6577;text-align:center}
+.qq{margin:0 0 22px}p{margin:7px 0}ul{margin:4px 0 6px 20px;padding:0}li{margin:3px 0}li::marker{color:var(--mag)}
+.part{display:grid;grid-template-columns:34px minmax(0,1fr) 58px;margin:5px 0}.part.two{grid-template-columns:34px minmax(0,1fr)}.rn{padding-top:7px;font-weight:600;color:#4f6577}.mk{text-align:right;align-self:end;padding-bottom:7px;font-size:14.5px}
+.solo{display:grid;grid-template-columns:minmax(0,1fr) 58px}
+.m{font-weight:700;color:#0f4c81;background:#dfebf5;border-radius:3px;padding:0 5px;font-size:13px;white-space:nowrap}
+.fig{margin:12px 0;text-align:center;overflow-x:auto}.fig svg{max-width:100%;height:auto;color:#10273c}
+.tw{overflow-x:auto}table.tb{border-collapse:collapse;margin:10px auto;font-size:15px}table.tb :is(td,th){border:1px solid #8ea4b3;padding:4px 10px;text-align:center;font-weight:400}
+table.tb.hd th{font-weight:700;background:#edf3f6;border-bottom:2px solid #0f4c81}table.tb.txt :is(td,th){text-align:left}table.tb .dg{background:#d3e5f0}
+.slip,.say{padding:7px 13px;margin:9px 0;font-size:15px;border-radius:4px}.slip{background:#fdeedd;border:1px solid #e9b98a}.say{background:#e3f2e8;border:1px solid #9dcbae}
+.slip>strong,.say>strong,.slip>strong+p,.say>strong+p{display:inline}
+.meta{font:400 14px var(--body);color:#4f6577;float:right;padding-top:3px}.meta a{color:#0f5a9c}
+.score{display:flex;gap:7px;align-items:center;font-size:15px;color:#4f6577;margin:8px 0 0}.score input{width:64px;font:600 16px var(--body);padding:5px 7px;border:1.5px solid #8ea4b3;border-radius:5px;text-align:right;color:#10273c;background:#fff}
+.katex{font-size:1.05em}.katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden}
+.end{text-align:center;margin-top:28px;font-size:14px}
+@media(max-width:700px){.sheet{padding:22px 16px;margin-top:0}.rub{margin:12px 0}.pbar{padding:9px 14px;gap:6px 12px}.meta{float:none;display:block}.part{grid-template-columns:28px minmax(0,1fr) 48px}h1{font-size:23px}.phase{display:none}}
+.beside{display:none;color:var(--deskink)}:root{--deskink:#10273c;--deskline:#a9c1cc;--deskcard:#eef5f8}:root[data-theme=dark]{--deskink:#e6eff5;--deskline:#31495f;--deskcard:#182d42}
+[id]{scroll-margin-top:70px}
+.ring{display:block;width:190px;margin:0 auto 6px}.ring circle{fill:none;stroke:var(--deskline);stroke-width:7}.ring .arc{stroke:var(--mag);transition:stroke-dasharray .6s}:root[data-theme=dark] .ring .arc{stroke:#f27db7}.ring path{stroke:var(--deskink);stroke-width:2.5}
+.ring text{font:700 23px var(--head);text-anchor:middle;fill:var(--deskink);font-variant-numeric:tabular-nums}.ring .sm{font:400 10.5px var(--body)}
+.beside h2{font-size:17px;color:inherit;border:0;margin:14px 0 4px;padding:0}.beside p{font-size:14px;opacity:.8}
+.list div{display:flex;gap:9px;align-items:center;padding:4px 10px;border-radius:6px;font-size:15px;transition:background .2s}.list a{color:inherit;text-decoration:none;flex:1}.list a:hover{text-decoration:underline}.list .here{background:var(--deskline)}
+.list span{font-variant-numeric:tabular-nums;opacity:.85}.list .ok span{color:#1d7a48;font-weight:700;opacity:1}.list .low span{color:#a8301f;font-weight:700;opacity:1}:root[data-theme=dark] .list .ok span{color:#6fd39b}:root[data-theme=dark] .list .low span{color:#ff9a8c}
+.list input{accent-color:var(--mag);width:16px;height:16px;margin:0}
+@view-transition{navigation:auto}
+@media screen and (min-width:1200px){.has-side{--gap:calc((100vw - 860px - 330px)/2)}.has-side .sheet{margin-left:var(--gap)}
+ .has-side .beside{display:block;position:fixed;top:74px;left:calc(var(--gap) + 900px);width:290px;max-height:calc(100vh - 84px);overflow:auto;background:var(--deskcard);border:1px solid var(--deskline);border-radius:10px;padding:18px 16px}
+ .has-side .pbar .clock{display:none}}
+@media screen and (max-height:900px){.ring{width:130px}.list div{padding:2px 10px}.beside h2{margin-top:8px}.beside p{margin:6px 0 0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@page{size:A4;margin:16mm 17mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;color:#000;font-size:11.4pt;line-height:1.48}.sheet{margin:0;padding:0;max-width:none;border:0}.pbar,.score,.beside{display:none!important}
+ .qq>p,.part,.solo,.fig,table.tb,.slip,.say{break-inside:avoid}h2,h3,.qq>p{break-after:avoid}.secB{break-before:page}.cover{break-after:page;padding-top:30mm}}
+.cram h2{margin-top:32px}.cram h1{text-align:left;margin-top:0;font-size:30px}.cram table.tb{margin-left:0}.cram table.tb.hd td:first-child,.cram table.tb.hd th:first-child{text-align:left}
+@media print{body{font-size:11.2pt;line-height:1.38}p,ul{margin:3px 0 3px 14px}li{margin:1.5px 0}.cram h1{font-size:16pt;margin:0 0 4px}.cram h2{margin:8px 0 4px;font-size:14pt;border-bottom-width:2px;padding-bottom:2px}table.tb{font-size:11pt;margin:5px 0}table.tb :is(td,th){padding:2px 9px}@page{margin:11mm 13mm}}
+@media screen and (min-width:1200px){.sheet.cram{max-width:min(1480px,calc(100vw - 80px));columns:2;column-gap:56px}.cram h1{column-span:all}.cram h2{margin-top:14px}.cram h2:nth-of-type(2){break-before:column}.cram table.tb{width:100%}}
+</style><script>// Shared by every page: theme, saved marks, maths.
+const UAV={key:'uavs.marks',
+ marks(){try{return JSON.parse(localStorage.getItem(this.key))||{}}catch(e){return {}}},
+ save(m){try{localStorage.setItem(this.key,JSON.stringify(m));return true}catch(e){return false}},
+ get(k,d){try{const v=localStorage.getItem('uavs.'+k);return v===null?d:v}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('uavs.'+k,v)}catch(e){}},
+ theme(t){document.documentElement.dataset.theme=t;this.set('theme',t)}};
+document.documentElement.dataset.theme=UAV.get('theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+const themeBtn=b=>{const f=()=>b.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';f();b.onclick=()=>{UAV.theme(document.documentElement.dataset.theme==='dark'?'light':'dark');f()}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+document.addEventListener('DOMContentLoaded',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+ $$('.themebtn').forEach(themeBtn)});
+// Fly a number from a to b, then stop. Jumps straight to b when the person asked for less motion.
+const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fly(a,b,ms,draw){let on=true;if(CALM||document.hidden||a===b){draw(b);return()=>{}}const t0=performance.now(),e=x=>x<.5?2*x*x:1-(2-2*x)**2/2;
+ (function f(t){if(!on)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));draw(a+(b-a)*e(k));if(k<1)requestAnimationFrame(f)})(t0);return()=>{on=false}}
+// A small top-view UAV that points along +x.
+const PLANE='<path d="M17 0C15-2.6 9-3 4-3L-4-17h-4L-5-3-12-2.6-16-8h-3l2 8-2 8h3l4-5.4L-5 3-8 17h4L4 3c5 0 11-.4 13-3z"/>';
+document.addEventListener('DOMContentLoaded',()=>{
+ const k=document.body.dataset.paper;if(!k)return;
+ // ---- panel beside the sheet: jump list, plus the clock (paper) or the total (mark scheme)
+ let sec='A';const qs=$$('.sheet h2,.sheet .qq').reduce((r,e)=>{if(e.matches('h2')){if(/Section B/.test(e.textContent))sec='B'}else{const h=$('h3',e),n=h.textContent.match(/\d+/)[0],w=(h.textContent.match(/(\d+)%/)||[0,10])[1];e.id=sec+n;r.push({e,id:sec+n,sec,n,w:+w})}return r},[]);
+ const scheme=!!$('.score'),C=2*Math.PI*52;
+ const side=document.createElement('aside');side.className='beside';
+ side.innerHTML=`<svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="0 ${C}"/>${scheme?'':'<path d="M60 105v14"/>'}<text x="60" y="${scheme?62:66}">0</text>${scheme?'<text class="sm" x="60" y="80">exam mark</text>':''}</svg>`+
+  ['A','B'].map(s=>`<h2>Section ${s}</h2><div class="list">${qs.filter(q=>q.sec===s).map(q=>`<div data-q="${q.id}">${scheme?'':`<input type="checkbox" aria-label="Answered ${q.id}">`}<a href="#${q.id}">Question ${q.n}</a><span>${scheme?'':q.w+'%'}</span></div>`).join('')}</div>`).join('')+(scheme?'':'<p>Tick a question when you have answered it.</p>');
+ document.body.append(side);document.body.classList.add('has-side');
+ const ring=(f,t)=>{$('.arc',side).setAttribute('stroke-dasharray',`${Math.max(0,Math.min(1,f))*C} ${C}`);$('text',side).textContent=t};
+ if(!scheme){let tick;try{tick=JSON.parse(UAV.get('ticks.'+k,'{}'))}catch(e){tick={}}
+  $$('input',side).forEach(i=>{const q=i.parentNode.dataset.q;i.checked=!!tick[q];i.onchange=()=>{tick[q]=i.checked;UAV.set('ticks.'+k,JSON.stringify(tick))}})}
+ const spy=new IntersectionObserver(es=>es.forEach(x=>{const r=$(`[data-q="${x.target.id}"]`,side);r.classList.toggle('here',x.isIntersecting)}),{rootMargin:'-20% 0px -65% 0px'});qs.forEach(q=>spy.observe(q.e));
+
+ // ---- 90 minute clock. The start time is saved, so closing the page does not lose it.
+ const c=$('.clock');
+ if(c){const T=90*60,key='clock.'+k,st=()=>{try{return JSON.parse(UAV.get(key,'null'))||{used:0,from:0}}catch(e){return {used:0,from:0}}};
+  const used=s=>s.used+(s.from?(Date.now()-s.from)/1000:0),b=$('.start');
+  const draw=()=>{const s=st(),u=used(s),l=Math.max(0,Math.ceil(T-u));c.textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;document.body.classList.toggle('over',u>=T);
+   ring(l/T,c.textContent);b.textContent=s.from?'Pause':u?'Resume':'Start the clock';$('.reset').hidden=!u;
+   $('.phase').textContent=u>=T?'Time is up. Stop writing and mark it.':!u?'90 minutes, 45 for each section':u<T/2?`Section A, ${Math.ceil((T/2-u)/60)} min left`:'You should be on Section B'};
+  b.onclick=()=>{const s=st();UAV.set(key,JSON.stringify(s.from?{used:used(s),from:0}:{used:s.used,from:Date.now()}));draw()};
+  $('.reset').onclick=()=>{UAV.set(key,'{"used":0,"from":0}');draw()};draw();setInterval(draw,500)}
+ // ---- marks typed into the mark scheme
+ const ins=$$('.score input');
+ if(ins.length){let m;try{m=JSON.parse(UAV.get('paper.'+k,'{}'))}catch(e){m={}}
+  const draw=()=>{const say=x=>x===null?'not marked':x,left=ins.filter(i=>i.value==='').length,f=s=>{const v=ins.filter(i=>i.dataset.s===s&&i.value!=='');return v.length?v.reduce((a,i)=>a+ +i.value,0):null},A=f('A'),B=f('B');ring(((A||0)+(B||0))/200,left?'':(A+B)/2+'%');$('.ring .sm').textContent=left?`${left} to mark`:'exam mark';
+   ins.forEach(i=>{const r=$(`[data-q="${i.dataset.s+i.dataset.n}"]`,side),v=i.value;$('span',r).textContent=v===''?`/ ${i.max}`:`${v} / ${i.max}`;r.classList.toggle('low',v!==''&&+v<.7*i.max);r.classList.toggle('ok',v!==''&&+v>=.7*i.max)});
+   $('.phase').textContent=A===null&&B===null?'Type your marks under each question to get a total':`Section A ${say(A)}, Section B ${say(B)}. `+(left?`${left} still to mark`:`Exam mark ${(A+B)/2}%`)};
+  ins.forEach(i=>{const id=i.dataset.s+i.dataset.n;if(m[id]!=null)i.value=m[id];
+   i.oninput=()=>{if(i.value!==''){const v=Math.min(+i.max,Math.max(0,+i.value));if(v!==+i.value)i.value=v}i.value===''?delete m[id]:m[id]=+i.value;UAV.set('paper.'+k,JSON.stringify(m));draw()}});draw()}
+});
+</script></head><body data-paper=""><svg class="defs" aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b" stroke="none"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2471a3" stroke="none"/></marker></defs></svg><div class="pbar"><a href="index.html">All papers</a><a href="../index.html">Topic packs</a><a href="Cram_Sheet.pdf">PDF</a><span class="sp"></span><span class="phase"></span><button class="themebtn">Dark mode</button></div><div class="sheet cram"><h1>Systems Engineering for UAVs: last-day sheet</h1><h2 id="say-it-like-this-phrases-from-the-solution-sheets">Say it like this (phrases from the solution sheets)</h2>
+<ul><li><strong>Lifecycle:</strong> Concept, Definition, Design, Build, Test, Operate, Retire or Refurbish. Effort goes in early: Concept and Definition. Most skills: Definition and Design. Test leads to certification. Suppliers from Definition.</li><li><strong>Verification:</strong> the system meets the requirements (built right). <strong>Validation:</strong> fit for purpose, meets the need (right system).</li><li><strong>Purpose of a review:</strong> to verify and document that the requirements are met at this stage of the lifecycle before moving on to the next stage. SRR, SDR, PDR, CDR, TRR, FRR, PRR.</li><li><strong>Requirements:</strong> essential conditions or properties that a system and its elements must satisfy. <strong>SMART:</strong> specific, measurable, achievable, relevant, timely.</li><li><strong>Functional analysis:</strong> transforms requirements into a coherent description of system functions, and assigns them to components.</li><li><strong>House of Quality:</strong> translates customer needs into technical performance measures. Main rooms: needs, design attributes, relationships.</li><li><strong>Trade-off study:</strong> finds the design that optimises a figure of merit based on stakeholder needs.</li><li><strong>UAV:</strong> carries the payload that performs the main function. <strong>Control station:</strong> the human-machine interface.</li><li><strong>Liquid fuel:</strong> much larger energy-to-weight ratio than batteries. <strong>Launch and recovery systems:</strong> when the UAV is not VTOL and a runway is not available.</li><li><strong>HALE:</strong> over 15 000 m. <strong>MALE:</strong> 5000 to 15 000 m. Both 24 to 48 h, over 3000 km. HALE fuel is 3 to 6 times the payload mass.</li><li><strong>Risk</strong> = likelihood × impact. Mitigate: eliminate the element, eliminate the source, reduce the likelihood, reduce the impact.</li><li><strong>HSI:</strong> can this person, with this training, perform these tasks, to these standards, under these conditions?</li><li><strong>Slip:</strong> attention. <strong>Lapse:</strong> memory. <strong>Mistake:</strong> wrong rule or knowledge. <strong>Violation:</strong> intentional. Blaming human error tells you where, not why.</li><li><strong>SHEL:</strong> software, hardware, environment, liveware. <strong>Factors:</strong> workplace, personnel, task, organisation.</li><li><strong>IMU alone:</strong> integrating measured acceleration leads to drift. Add GPS or a camera (visual-inertial odometry).</li><li><strong>Search-based</strong> (Dijkstra, A*): optimal at the resolution of the grid, computationally expensive. <strong>Sampling-based</strong> (PRM, RRT): cheaper, not optimal. <strong>PRM:</strong> static, many runs. <strong>RRT:</strong> sampled at query time, one-off or dynamic.</li><li><strong>Dubins:</strong> arc, line, arc; four candidates; fly the shortest; switch with half planes; limited by minimum turning radius.</li><li><strong>$L_1$:</strong> adaptive (instantaneous speed) and anticipatory (upcoming path). Linearised, it is a PD controller on cross-track error. PID removes steady-state error.</li><li><strong>TECS:</strong> elevator and thrust are coupled. Throttle controls total energy, pitch controls the balance between kinetic and potential energy.</li><li><strong>Lift-plus-cruise:</strong> VTOL and hover with endurance; hard part is the transition between hover and cruise.</li><li><strong>Attitude control:</strong> PD, because we need damping to stabilise the attitude.</li></ul>
+<h2 id="formulas">Formulas</h2>
+<div class="tw"><table class="tb hd txt"><tr><th>Use</th><th>Formula</th></tr>
+<tr><td>Poisson, one unit</td><td>$R(x,t)=\dfrac{(\lambda t)^xe^{-\lambda t}}{x!}$, $\;R_u=e^{-\lambda t}$</td></tr>
+<tr><td>Series, parallel</td><td>$\prod R_i$, $\;1-\prod(1-R_i)$</td></tr>
+<tr><td>Standby, $n$ units, switch $R_s$</td><td>$R_s\,e^{-\lambda t}\sum_{x=0}^{n-1}\dfrac{(\lambda t)^x}{x!}$</td></tr>
+<tr><td>Rating on 1 to 5</td><td>$1+4\dfrac{v-v_{min}}{v_{max}-v_{min}}$; reverse it if smaller is better</td></tr>
+<tr><td>Rotor</td><td>$T=b\,\omega_p^2$, $\;Q=d\,\omega_p^2$</td></tr>
+<tr><td>Moment arms ($z$ up, $y$ left)</td><td>roll $l\sin\alpha_i$, pitch $-l\cos\alpha_i$, yaw $\pm d$</td></tr>
+<tr><td>Attitude near hover</td><td>$\ddot\phi=U_2/I_{xx}$, $\;U_2=k_p(\phi_{des}-\phi)-k_d\dot\phi$</td></tr>
+<tr><td>Gains</td><td>$k_p=I\omega_n^2$, $\;k_d=2\zeta\omega_nI$</td></tr>
+<tr><td>Horizontal motion</td><td>$\ddot x=g\theta$, $\;\ddot y=-g\phi$ ($z$ up, zero yaw)</td></tr>
+<tr><td>Coordinated turn</td><td>$\gamma=\beta=0$, $\;\phi=\tan^{-1}\dfrac ag$, $\;\dot\psi=\dfrac aV=\dfrac{g\tan\phi}{V}$, $\;R=\dfrac{V^2}{g\tan\phi}$</td></tr>
+<tr><td>Obstacle avoidance</td><td>$(R+r)^2=R^2+(d+r)^2$</td></tr>
+<tr><td>$L_1$ law</td><td>$a=2\dfrac{V^2}{L_1}\sin\eta$</td></tr>
+<tr><td>Cruise linearisation</td><td>$\Delta\dot u=\tfrac1m(-F_D+F_T-\Delta\theta\,mg)$, $\;\Delta\dot w=\tfrac1m(-F_L+mg)+\Delta q\,V$</td></tr>
+<tr><td>Thrust lost</td><td>$\Delta\theta_e=-F_D/(mg)$</td></tr>
+<tr><td>Wing-loading bound</td><td>$\dfrac mS\le\dfrac{\rho V^2C_L}{2g}$</td></tr>
+<tr><td>A*</td><td>$f(n)=g(n)+h(n)$, expand the lowest; $h$ must not overestimate</td></tr>
+<tr><td>RRT minimum nodes</td><td>$\lceil l_s/l\rceil-1$</td></tr>
+<tr><td>Reduced frequency</td><td>$k=\dfrac{\pi f\bar c}{U}$; quasi-steady for $k&lt;0.1$</td></tr>
+</table></div><h2 id="five-checks-before-you-hand-in">Five checks before you hand in</h2>
+<ul><li>Reliability: is a parallel block better than its best branch, and a series block worse than its worst?</li><li>Trade-off: do the weights add to 100%, and did you reverse cost, mass, noise and risk?</li><li>Performance requirements: does each one have a number and a unit?</li><li>Multirotor equations: does every moment bracket vanish when all speeds are equal?</li><li>Diagrams: is every arrow labelled, and does every N² mark show a direction?</li></ul></div></body></html>
