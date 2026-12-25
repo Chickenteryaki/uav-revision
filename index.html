@@ -289,7 +289,8 @@ const plane=c=>`<svg class="${c}" viewBox="-21 -19 40 38" aria-hidden="true">${P
 function toast(t){let b=$('.toasts');if(!b){b=document.createElement('div');b.className='toasts';b.setAttribute('role','status');document.body.append(b)}
  const e=document.createElement('div');e.className='toast';e.innerHTML=plane('');e.append(t);b.append(e);setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},3600)}
 // Count a number up or down inside an element.
-const seenN=new WeakMap();function count(e,to,say=v=>v){const a=seenN.get(e)??0;if(a===to&&seenN.has(e))return;seenN.set(e,to);fly(a,to,a?500:1100,v=>e.textContent=say(Math.round(v)))}
+const counts=new WeakMap();
+function count(e,to,say=v=>v){const c=counts.get(e)||{to:null,at:0,halt(){}};if(c.to===to)return;c.halt();counts.set(e,c);c.to=to;const a=c.at;c.halt=fly(a,to,a?500:1100,v=>{c.at=v;e.textContent=say(Math.round(v))})}
 // Moving pictures stop while they are off the screen.
 const live=els=>{const o=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('rest',!x.isIntersecting)));els.forEach(e=>o.observe(e))};
 document.addEventListener('DOMContentLoaded',()=>{live($$('.chart,.hero,.topics .art'));
@@ -416,7 +417,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const show=()=>{msg.textContent='';draw();if(!dl.open)dl.showModal()};$('.opensync').onclick=show;$('.shut').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close()};addEventListener('uavsync',draw);
  const linked=()=>{if(location.hash==='#sync'){show();history.replaceState(null,'',location.pathname)}};addEventListener('hashchange',linked);linked();
  const join=async()=>{const b=$('.connect');b.disabled=true;msg.textContent='Connecting.';try{const code=key.value.trim().startsWith('uav1.'),made=await Sync.connect(key.value);key.value='';
-   msg.textContent=made?'Connected. Now copy the code and use it on your other computer.':code?'Connected. This computer now has the same progress.':'Connected to the progress already on your GitHub.';draw();paint()}catch(e){msg.textContent=e.message}b.disabled=false};
+   msg.textContent=made?'Connected, with a new progress file. Now copy the code and paste it on your other computer. If you already connected one, turn this off and paste the code from that computer instead.':code?'Connected. This computer now has the same progress.':'Connected to the progress already on your GitHub.';draw();paint()}catch(e){msg.textContent=e.message}b.disabled=false};
  $('.connect').onclick=join;key.onkeydown=e=>{if(e.key==='Enter')join()};
  $('.copy').onclick=async()=>{try{await navigator.clipboard.writeText(Sync.code());msg.textContent='Code copied.'}catch(e){msg.textContent='The browser blocked copying. Click Copy code again.'}};
  $('.again1').onclick=async()=>{await Sync.now();if(Sync.state==='on')msg.textContent='Up to date.'};$('.stop').onclick=()=>{Sync.off();draw();msg.textContent='Sync is off here. Your marks stay on this computer. To cancel the key as well, delete it in your GitHub settings.'};
