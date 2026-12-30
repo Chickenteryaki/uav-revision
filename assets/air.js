@@ -6,22 +6,36 @@ const Heaven = (() => {
   const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches, root = document.documentElement, R = n => { const x = Math.sin(n * 127.1 + 31.7) * 43758.5453; return x - Math.floor(x); };
   const LAT = 51.5, LON = -.17, sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   let cfg = {}, auto1; // auto1: light and dark follow the sun, on this page
-  try { const o = JSON.parse(localStorage.getItem('aero.sky')); if (o && typeof o === 'object') { delete o.h; cfg = o; auto1 = o.auto; } } catch (e) { }
-  const save = () => { try { localStorage.setItem('aero.sky', JSON.stringify({ ...cfg, h: undefined })); } catch (e) { } };
+  try { const o = JSON.parse(localStorage.getItem('aero.sky')); if (o && typeof o === 'object') { delete o.h; delete o.d; cfg = o; auto1 = o.auto; } } catch (e) { }
+  const save = () => { try { localStorage.setItem('aero.sky', JSON.stringify({ ...cfg, h: undefined, d: undefined })); } catch (e) { } };
 
   // ---- where the lights of the sky are
-  const when = () => { const d = new Date(); if (Number.isFinite(cfg.h)) d.setHours(Math.floor(cfg.h), Math.round(cfg.h % 1 * 60), 0, 0); return d; };
+  const when = () => { const d = cfg.d ? new Date(cfg.d) : new Date(); // cfg.d: another day, for the tests only
+    if (Number.isFinite(cfg.h)) d.setHours(Math.floor(cfg.h), Math.round(cfg.h % 1 * 60), 0, 0); return d; };
   const eq = (lam, bet) => { const e = 23.439 * D, l = lam * D, b = bet * D; return [Math.atan2(Math.sin(l) * Math.cos(e) - Math.tan(b) * Math.sin(e), Math.cos(l)) / D, Math.asin(Math.sin(b) * Math.cos(e) + Math.cos(b) * Math.sin(e) * Math.sin(l)) / D]; };
   function place(ra, dec, n) {
     const lst = ((18.697374558 + 24.06570982441908 * n) * 15 + LON) % 360, H = (lst - ra) * D, d = dec * D, p = LAT * D;
     const alt = Math.asin(Math.sin(d) * Math.sin(p) + Math.cos(d) * Math.cos(p) * Math.cos(H)), az = Math.atan2(-Math.cos(d) * Math.sin(H), Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.sin(p) * Math.cos(H));
     return { alt: alt / D, az: ((az / D) % 360 + 360) % 360 };
   }
+  // Venus, Mars, Jupiter and Saturn from the elements of JPL (1800 to 2050): a, e, inclination, mean longitude, perihelion, node, and what each changes in a century
+  const EARTH = [1.00000261, .01671123, -.00001531, 100.46457166, 102.93768193, 0, .00000562, -.00004392, -.01294668, 35999.37244981, .32327364, 0], PLANET = {
+    Venus: [[.72333566, .00677672, 3.39467605, 181.9790995, 131.60246718, 76.67984255, .0000039, -.00004107, -.0007889, 58517.81538729, .00268329, -.27769418], 3, '255,250,232'],
+    Mars: [[1.52371034, .0933941, 1.84969142, -4.55343205, -23.94362959, 49.55953891, .00001847, .00007882, -.00813131, 19140.30268499, .44441088, -.29257343], 2, '255,168,120'],
+    Jupiter: [[5.202887, .04838624, 1.30439695, 34.39644051, 14.72847983, 100.47390909, -.00011607, -.00013253, -.00183714, 3034.74612775, .21252668, .20469106], 2.7, '255,240,214'],
+    Saturn: [[9.53667594, .05386179, 2.48599187, 49.95424423, 92.59887831, 113.66242448, -.0012506, -.00050991, .00193609, 1222.49362201, -.41897216, -.28867794], 2, '250,226,170']
+  };
+  function orbit(p, n) {
+    const c = n / 36525, [a, e, i, L, w, o] = [0, 1, 2, 3, 4, 5].map(k => p[k] + p[k + 6] * c), M = (L - w) * D; let E = M + e * Math.sin(M); for (let k = 0; k < 6; k++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+    const X = a * (Math.cos(E) - e), Y = a * Math.sqrt(1 - e * e) * Math.sin(E), W0 = (w - o) * D, O = o * D, I = i * D, cw = Math.cos(W0), sw = Math.sin(W0), co = Math.cos(O), so = Math.sin(O), ci = Math.cos(I);
+    return [(cw * co - sw * so * ci) * X + (-sw * co - cw * so * ci) * Y, (cw * so + sw * co * ci) * X + (-sw * so + cw * co * ci) * Y, sw * Math.sin(I) * X + cw * Math.sin(I) * Y];
+  }
+  const planets = n => { const E = orbit(EARTH, n); return Object.entries(PLANET).map(([name, [p, size, col]]) => { const q = orbit(p, n), x = q[0] - E[0], y = q[1] - E[1], z = q[2] - E[2], lon = ((Math.atan2(y, x) / D) + 1.39697 * n / 36525 + 360) % 360, lat = Math.atan2(z, Math.hypot(x, y)) / D; return { name, size, col, lon, ...place(...eq(lon, lat), n) }; }); };
   function lights(d) {
     const n = d / 864e5 + 2440587.5 - 2451545, g = (357.528 + .9856003 * n) * D, sl = 280.46 + .9856474 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g), sun = place(...eq(sl, 0), n);
     const ml = 218.316 + 13.176396 * n + 6.289 * Math.sin((134.963 + 13.064993 * n) * D), moon = place(...eq(ml, 5.128 * Math.sin((93.272 + 13.22935 * n) * D)), n);
     moon.age = (((ml - sl) % 360) + 360) % 360; // 0 new, 180 full
-    return { n, sun, moon };
+    return { n, sun, moon, sl: ((sl % 360) + 360) % 360, planets: planets(n) };
   }
   // name, right ascension in hours, declination in degrees, size
   const STARS = [[5.92, 7.41, 1.9], [5.242, -8.2, 2.1], [5.419, 6.35, 1.4], [5.796, -9.67, 1.3], [5.679, -1.94, 1.4], [5.603, -1.2, 1.4], [5.533, -.3, 1.3], [6.752, -16.72, 2.8], [7.655, 5.22, 2], [4.599, 16.51, 1.8], [5.278, 46, 2], [7.755, 28.03, 1.7], [7.577, 31.89, 1.5], [10.139, 11.97, 1.5], [11.818, 14.57, 1.2], [13.42, -11.16, 1.7], [14.261, 19.18, 2.2], [18.615, 38.78, 2.2], [20.69, 45.28, 1.6], [19.846, 8.87, 1.8], [16.49, -26.43, 1.7], [22.961, -29.62, 1.6], [3.791, 24.11, 1.1], [.14, 29.09, 1.2], [23.079, 15.21, 1.1], [23.063, 28.08, 1.1], [.22, 15.18, 1], [2.12, 23.46, 1.2], [3.405, 49.86, 1.3], [15.578, 26.71, 1.1], [19.512, 27.96, 1], [20.37, 40.26, 1.1], [20.77, 33.97, 1], [10.333, 19.84, 1.1], [17.582, 12.56, 1.2], [5.438, 28.61, 1.3], [6.628, 16.4, 1.1], [6.977, -28.97, 1.4], [7.14, -26.39, 1.2], [6.378, -17.96, 1.1], [11.235, 20.52, 1], [.726, -17.99, 1.2], [21.736, 9.88, 1.1], [19.771, 10.61, 1]];
@@ -123,7 +137,7 @@ float far=over>.5?smoothstep(60.,30.,t0):smoothstep(46.,18.,t0);c*=far;float k=1
     // the far layer: the plain sky, the stars and the moon. The clouds pass in front of it
     if (night > .01 || !p || !S.farAt) if (still || now - S.farAt > 90) { S.farAt = now; const f = S.fx, g = f.createLinearGradient(0, 0, 0, h * (above ? .38 : 1)); for (let i = 0; i <= 10; i++) { const y = 1 - i / 10; g.addColorStop(i / 10, css(y < .42 ? m3(C[2], C[1], sm(0, .42, y)) : m3(C[1], C[0], sm(.42, 1, y)))); } f.setTransform(S.dp, 0, 0, S.dp, 0, 0); f.fillStyle = g; f.fillRect(0, 0, w, h); stars(night, T); if (o.scene !== 'band') moon(night); }
     if (o.scene === 'band') { weather(dt, T); return; }
-    ships(dt, T, night, dark); if (!above) ground(T, dt, night, dark); bolt(now); weather(dt, T);
+    station(T, night); if (above) { ground(T, dt, night, dark); balloons(T, night, dark); } ships(dt, T, night, dark); if (!above) ground(T, dt, night, dark); bolt(now); weather(dt, T);
   }
   const Y = v => S.H * (1 - S.hz - v * (1 - S.hz));
   function stars(a, T) {
@@ -132,7 +146,26 @@ float far=over>.5?smoothstep(60.,30.,t0):smoothstep(46.,18.,t0);c*=far;float k=1
     // the bright ones, where they really are
     const P = STARS.map(([ra, dec, s]) => { const q = place(ra * 15, dec, S.L.n), v = view(q.alt, q.az); return q.alt > 1 && v[0] > -.02 && v[0] < 1.02 ? [v[0] * w, Y(v[1]), s] : null; });
     x.strokeStyle = '#fff'; x.lineWidth = .8; x.globalAlpha = a * .17; x.beginPath(); for (const [i, j] of JOIN) if (P[i] && P[j]) { x.moveTo(P[i][0], P[i][1]); x.lineTo(P[j][0], P[j][1]); } x.stroke();
-    P.forEach((q, i) => { if (!q) return; const r = q[2] * .82, tw = .84 + .16 * Math.sin(T * 1.7 + i * 2.1); x.globalAlpha = a * tw; x.beginPath(); x.arc(q[0], q[1], r, 0, TAU); x.fill(); x.globalAlpha = a * .13; x.beginPath(); x.arc(q[0], q[1], r * 3.2, 0, TAU); x.fill(); }); x.globalAlpha = 1;
+    P.forEach((q, i) => { if (!q) return; const r = q[2] * .82, tw = .84 + .16 * Math.sin(T * 1.7 + i * 2.1); x.globalAlpha = a * tw; x.beginPath(); x.arc(q[0], q[1], r, 0, TAU); x.fill(); x.globalAlpha = a * .13; x.beginPath(); x.arc(q[0], q[1], r * 3.2, 0, TAU); x.fill(); });
+    // planets: brighter, coloured, and they do not twinkle
+    for (const q of S.L.planets) { const v = view(q.alt, q.az); if (q.alt < 2 || v[0] < 0 || v[0] > 1) continue; const X = v[0] * w, V = Y(v[1]), r = q.size; x.fillStyle = `rgb(${q.col})`; x.globalAlpha = a * .16; x.beginPath(); x.arc(X, V, r * 3.6, 0, TAU); x.fill(); x.globalAlpha = a; x.beginPath(); x.arc(X, V, r, 0, TAU); x.fill(); if (q.name === 'Saturn') { x.strokeStyle = x.fillStyle; x.lineWidth = 1; x.beginPath(); x.ellipse(X, V, r * 2.4, r * .8, -.4, 0, TAU); x.stroke(); } x.globalAlpha = a * .62; x.font = '11px "Instrument Sans",sans-serif'; x.fillText(q.name, X + 10, V + 4); }
+    x.globalAlpha = 1;
+  }
+  // ---- the space station: a steady bright dot from the west to the east. It fades where it enters the shadow of the Earth. When it comes is made up
+  function station(T, night) {
+    if (night < .35) return; S.nextIss ??= T + 14 + Math.random() * 30; if (T < S.nextIss) return; const { x, W: w, H: h } = S, u = (T - S.nextIss) / 17; if (u > 1) { S.nextIss = T + 70 + Math.random() * 90; return; }
+    const p = u => [w * (1.04 - 1.1 * u), h * (S.hz > .5 ? .2 - .15 * Math.sin(u * 2.6 + .3) : .42 - .34 * Math.sin(u * 2.7 + .2))], [X, V] = p(u), a = night * (1 - W.cover * .5) * sm(0, .08, u) * (1 - sm(.74, .9, u)); x.fillStyle = '#fff'; x.globalAlpha = a * .2; x.beginPath(); x.arc(X, V, 7, 0, TAU); x.fill(); x.globalAlpha = a; x.beginPath(); x.arc(X, V, 2.1, 0, TAU); x.fill(); x.globalAlpha = 1;
+  }
+  // ---- one hot air balloon for every lesson of this week, in the colour of its subject. Only on the hub
+  let BAL = [];
+  function balloons(T, night, dark) {
+    const { x, W: w, H: h } = S, n = Math.min(14, BAL.length); for (let i = 0; i < n; i++) {
+      const s = (.5 + R(i + 11) * .75) * cl(w / 1300, .6, 1.2), u = (T * .0052 * (.7 + R(i + 5) * .6) + R(i + 21)) % 1, X = w * (w > 900 ? .43 + .54 * ((i * .618 + R(i + 2) * .12) % 1) : (i * .618) % 1) + Math.sin(T * .11 + i * 2) * 16, V = h * (1.02 - u * 1.06), r = 21 * s, a = sm(0, .12, u) * (1 - sm(.86, 1, u)) * (dark ? .82 : .95), c = BAL[BAL.length - 1 - i];
+      x.save(); x.translate(X, V); x.rotate(Math.sin(T * .3 + i) * .035); x.globalAlpha = a; const env = () => { x.beginPath(); x.moveTo(-r * .28, r * 1.25); x.bezierCurveTo(-r * .5, r * .8, -r, r * .5, -r, 0); x.arc(0, 0, r, Math.PI, 0); x.bezierCurveTo(r, r * .5, r * .5, r * .8, r * .28, r * 1.25); x.closePath(); }; env(); x.fillStyle = c; x.fill(); x.save(); env(); x.clip(); x.fillStyle = 'rgba(255,255,255,.34)'; for (const q of [-.72, .28]) { x.beginPath(); x.ellipse(q * r + r * .2, r * .1, r * .17, r * 1.35, 0, 0, TAU); x.fill(); } const g = x.createLinearGradient(-r, 0, r, 0); g.addColorStop(0, 'rgba(255,255,255,.18)'); g.addColorStop(1, 'rgba(10,20,60,.34)'); x.fillStyle = g; x.fillRect(-r, -r, r * 2, r * 2.4);
+      // the burner glows at night
+      const f = Math.max(0, Math.sin(T * .9 + i * 2.3)) ** 6; if (night > .1 && f > .02) { const q = x.createRadialGradient(0, r * 1.2, 0, 0, r * .6, r * 1.6); q.addColorStop(0, `rgba(255,214,120,${.85 * f * night})`); q.addColorStop(1, 'rgba(255,190,90,0)'); x.fillStyle = q; x.fillRect(-r, -r, r * 2, r * 2.4); } x.restore();
+      x.strokeStyle = dark ? 'rgba(230,238,255,.6)' : 'rgba(40,52,90,.55)'; x.lineWidth = .8; x.beginPath(); x.moveTo(-r * .27, r * 1.25); x.lineTo(-r * .17, r * 1.62); x.moveTo(r * .27, r * 1.25); x.lineTo(r * .17, r * 1.62); x.stroke(); x.fillStyle = dark ? '#c99a63' : '#8a5a2c'; x.fillRect(-r * .2, r * 1.6, r * .4, r * .3); x.restore();
+    }
   }
   function moon(night) {
     const m = S.L.moon; if (m.alt < 0) return; const { fx: x, W: w } = S, v = view(m.alt, m.az), X = v[0] * w, V = Y(v[1]), r = Math.max(13, Math.min(21, w * .0135)), a = night, f = m.age * D; if (v[0] < -.05 || v[0] > 1.05 || a < .04) return;
@@ -165,29 +198,42 @@ float far=over>.5?smoothstep(60.,30.,t0):smoothstep(46.,18.,t0);c*=far;float k=1
   const ridge = (u, k, a, f) => a * (Math.sin(u * f + k) * .55 + Math.sin(u * f * 2.3 + k * 2.1) * .28 + Math.sin(u * f * 4.9 + k * 3.7) * .1);
   const tone = (d, dark) => m3(m3(S.C[2], S.C[1], .4), dark ? [.045, .07, .15] : [.3, .37, .48], d);
   function ground(T, dt, night, dark) {
-    const { x, W: w, H: h, land, lx, dp, o } = S, key = [w, h, dp, dark, S.L.sun.alt.toFixed(1), W.grey.toFixed(2), kind()].join(); if (key !== S.landKey) { S.landKey = key; land.width = w * dp; land.height = h * dp; lx.setTransform(dp, 0, 0, dp, 0, 0); lx.clearRect(0, 0, w, h); GROUND[o.scene](lx, w, h, dark, night); } x.drawImage(land, 0, 0, w, h); MOVES[o.scene](x, w, h, T, dt, night, dark);
+    const { x, W: w, H: h, land, lx, dp, o } = S, key = [w, h, dp, dark, S.L.sun.alt.toFixed(1), W.grey.toFixed(2), kind(), season()].join(); if (key !== S.landKey) { S.landKey = key; land.width = w * dp; land.height = h * dp; lx.setTransform(dp, 0, 0, dp, 0, 0); lx.clearRect(0, 0, w, h); GROUND[o.scene](lx, w, h, dark, night); } x.drawImage(land, 0, 0, w, h); MOVES[o.scene]?.(x, w, h, T, dt, night, dark);
   }
+  // the season colours the land: snow from December to February, fresh green in spring, warm brown in autumn
+  const season = () => ['winter', 'spring', 'summer', 'autumn'][Math.floor((when().getMonth() + 1) % 12 / 3)], WASH = { winter: [[1, 1, 1], .3], spring: [[.42, .74, .46], .2], summer: [[.3, .6, .36], .15], autumn: [[.84, .5, .22], .24] };
+  const land1 = (d, dark) => { const [c, k] = WASH[season()], q = c.map(v => v * (dark ? .42 : 1)); return m3(tone(d, dark), q, k * (dark ? .75 : 1)); };
+  const snow = (dark, a = 1) => css(dark ? [.62, .71, .9] : [1, 1, 1], a);
+  const cover = (x, w, f, t, dark, a) => { if (season() !== 'winter') return; x.fillStyle = snow(dark, a); x.beginPath(); for (let X = 0; X <= w; X += 6) x.lineTo(X, f(X) - .5); for (let X = w; X >= 0; X -= 6) x.lineTo(X, f(X) + t * (.55 + .45 * Math.sin(X * .021) * Math.sin(X * .0073 + 1))); x.closePath(); x.fill(); };
   const hill = (x, w, h, f, c) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, h); for (let X = 0; X <= w; X += 6) x.lineTo(X, f(X)); x.lineTo(w, h); x.closePath(); x.fill(); };
   const RID = [[.155, .05, 5.1, 1.2, .3], [.1, .05, 7.3, 4, .5], [.05, .05, 6.2, 2.2, .76]], valley = (X, w, h) => h * (1 - .085) - ridge(X / w * 1.35, 2.6, h * .07, 6.4);
   let WIN = [];
   const GROUND = {
+    // the hub: far peaks that rise out of the clouds. Their snow line follows the season
+    above(x, w, h, dark) {
+      const base = h * .385, line = { winter: 1.1, spring: .52, summer: .26, autumn: .4 }[season()], P = [[.79, .055, .05], [.845, .1, .062], [.9, .075, .05], [.955, .118, .07], [1.01, .07, .06]];
+      for (const [u, t, b] of P) { const X = u * w, T0 = base - t * h, L = b * w, q = (k, s) => [X + s * L * k * (.92 + .12 * R(u * 99 + k * 7 + s)), T0 + (base - T0) * k], side = s => [.18, .34, .55, .75, 1].map(k => q(k, s)); const rt = side(1), lf = side(-1); x.fillStyle = css(land1(.42, dark)); x.beginPath(); x.moveTo(X, T0); rt.forEach(p => x.lineTo(...p)); [...lf].reverse().forEach(p => x.lineTo(...p)); x.closePath(); x.fill(); x.save(); x.clip(); x.fillStyle = snow(dark, .92); x.beginPath(); x.moveTo(X - L, T0 - 5); x.lineTo(X + L, T0 - 5); for (let i = 0; i <= 12; i++) x.lineTo(X + L - i / 6 * L, T0 + (base - T0) * line * (i % 2 ? .78 : 1.08)); x.closePath(); x.fill(); x.fillStyle = dark ? 'rgba(6,14,46,.38)' : 'rgba(60,80,130,.24)'; x.beginPath(); x.moveTo(X, T0); x.lineTo(X + L * .16, T0 + (base - T0) * .5); x.lineTo(X - L * .05, base); x.lineTo(X - L * 1.2, base); x.closePath(); x.fill(); x.restore(); }
+      x.globalCompositeOperation = 'destination-out'; const g = x.createLinearGradient(0, h * .3, 0, base); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, h * .3, w, h); x.globalCompositeOperation = 'source-over';
+    },
     // a financial district in two rows. Its windows light up at dusk
     city(x, w, h, dark) {
       WIN = []; const z = cl(w / 1440, .62, 1.3); [[.42, .15, 11, .25, 0], [.78, .1, 29, .13, 1]].forEach(([d, base, seed, tall, front]) => {
         const c = css(tone(d, dark)); x.fillStyle = c; x.fillRect(0, h * (1 - base * .32), w, h); for (let X = -20, i = 0; X < w + 20; i++) {
           const b = (front ? 46 : 34) * z * (.7 + R(seed + i) * .95), r = R(seed + i * 3.1), t = h * (base * .5 + tall * (.18 + r ** 2.1 * .82) * (.55 + .45 * Math.sin(X / w * 3.1 + .5))), Y0 = h - t, k = Math.floor(R(seed + i * 7.7) * 9); x.fillStyle = c; x.beginPath();
           if (!front && k === 0 && r > .45) { x.moveTo(X + b * .1, h); x.lineTo(X + b * .5, Y0 - t * .25); x.lineTo(X + b * .9, h); } else if (!front && k === 1) { x.moveTo(X, h); x.bezierCurveTo(X - b * .12, h - t * .7, X + b * .2, Y0, X + b * .5, Y0 - 6); x.bezierCurveTo(X + b * .8, Y0, X + b * 1.12, h - t * .7, X + b, h); } else if (k === 2) { x.moveTo(X, h); x.lineTo(X, Y0 + b * .4); x.lineTo(X + b * .5, Y0 - b * .1); x.lineTo(X + b, Y0 + b * .4); x.lineTo(X + b, h); } else if (k === 3) { x.moveTo(X, h); x.lineTo(X, Y0 + b * .35); x.lineTo(X + b, Y0); x.lineTo(X + b, h); } else { x.rect(X, Y0, b, t); if (k === 4) x.rect(X + b * .46, Y0 - 24 * z, 2.2 * z, 24 * z); if (k === 5) x.rect(X + b * .2, Y0 - 9 * z, b * .6, 9 * z); } x.fill();
+          // snow on the roofs
+          if (season() === 'winter' && (k > 1 || front)) { x.strokeStyle = snow(dark, front ? .95 : .7); x.lineWidth = (front ? 3.4 : 2.4) * z; x.lineCap = x.lineJoin = 'round'; x.beginPath(); if (k === 2) { x.moveTo(X + 1, Y0 + b * .4); x.lineTo(X + b * .5, Y0 - b * .1); x.lineTo(X + b - 1, Y0 + b * .4); } else if (k === 3) { x.moveTo(X + 1, Y0 + b * .35); x.lineTo(X + b - 1, Y0); } else { x.moveTo(X + 1, Y0); x.lineTo(X + b - 1, Y0); if (k === 5) { x.moveTo(X + b * .22, Y0 - 9 * z); x.lineTo(X + b * .78, Y0 - 9 * z); } } x.stroke(); }
           if (k > 1) { const gx = (front ? 8 : 6.4) * z, gy = (front ? 11 : 9) * z; for (let a = X + gx * .7, p = 0; a < X + b - gx * .6; a += gx, p++) for (let q = Y0 + (k === 2 || k === 3 ? b * .5 : 9 * z), g = 0; q < h - 6; q += gy, g++) if (R(seed + i * 31 + p * 7.3 + g * 1.9) < .42) WIN.push([a, q, (front ? 3.4 : 2.5) * z, (front ? 5 : 3.8) * z, R(i * 3 + p * 5 + g * 11 + seed)]); } X += b + (R(seed + i * 1.3) < .28 ? 7 * z : 1);
         }
       });
     },
     // valleys: many local minima, and one that is the lowest
-    hills(x, w, h, dark) { for (const [b, a, f, k, d] of RID) hill(x, w, h, X => h * (1 - b - .05) - ridge(X / w * 1.3, k, h * a, f), css(tone(d * .82, dark))); hill(x, w, h, X => valley(X, w, h), css(tone(.92, dark))); x.strokeStyle = dark ? 'rgba(255,255,255,.055)' : 'rgba(255,255,255,.17)'; x.lineWidth = 1; for (let i = 1; i < 7; i++) { x.beginPath(); for (let X = 0; X <= w; X += 8) x.lineTo(X, valley(X, w, h) + i * h * .02); x.stroke(); } },
+    hills(x, w, h, dark) { for (const [b, a, f, k, d] of RID) hill(x, w, h, X => h * (1 - b - .05) - ridge(X / w * 1.3, k, h * a, f), css(land1(d * .82, dark))); for (const [b, a, f, k] of RID) cover(x, w, X => h * (1 - b - .05) - ridge(X / w * 1.3, k, h * a, f), h * .013, dark, .3); hill(x, w, h, X => valley(X, w, h), css(land1(.92, dark))); cover(x, w, X => valley(X, w, h), h * .016, dark, .85); x.strokeStyle = dark ? 'rgba(255,255,255,.055)' : 'rgba(255,255,255,.17)'; x.lineWidth = 1; for (let i = 1; i < 7; i++) { x.beginPath(); for (let X = 0; X <= w; X += 8) x.lineTo(X, valley(X, w, h) + i * h * .02); x.stroke(); } },
     // an airfield by the sea
     field(x, w, h, dark, night) {
-      hill(x, w, h, X => h * .83 - ridge(X / w, 1.1, h * .05, 4.4), css(tone(.34, dark))); hill(x, w, h, X => h * .885 - ridge(X / w, 3.6, h * .03, 5.2), css(tone(.58, dark))); x.fillStyle = css(tone(.86, dark)); x.fillRect(0, h * .925, w, h); const z = cl(w / 1440, .62, 1.25), c = css(tone(1, dark));
+      hill(x, w, h, X => h * .83 - ridge(X / w, 1.1, h * .05, 4.4), css(land1(.34, dark))); hill(x, w, h, X => h * .885 - ridge(X / w, 3.6, h * .03, 5.2), css(land1(.58, dark))); cover(x, w, X => h * .885 - ridge(X / w, 3.6, h * .03, 5.2), h * .008, dark, .8); x.fillStyle = css(tone(.86, dark)); x.fillRect(0, h * .925, w, h); const z = cl(w / 1440, .62, 1.25), c = css(tone(1, dark));
       x.fillStyle = c; const X = w * .475, B = h * .927; x.beginPath(); x.moveTo(X - 6 * z, B); x.lineTo(X - 4 * z, B - 58 * z); x.lineTo(X - 13 * z, B - 64 * z); x.lineTo(X - 10 * z, B - 79 * z); x.lineTo(X + 10 * z, B - 79 * z); x.lineTo(X + 13 * z, B - 64 * z); x.lineTo(X + 4 * z, B - 58 * z); x.lineTo(X + 6 * z, B); x.fill(); x.fillRect(X - 1, B - 94 * z, 2 * z, 16 * z); x.fillStyle = night > .3 ? 'rgba(255,214,140,.85)' : css(m3(S.C[0], [1, 1, 1], .35), .8); x.fillRect(X - 9.4 * z, B - 75 * z, 18.8 * z, 7 * z);
-      x.fillStyle = c; for (const [u, b] of [[.05, 46], [.095, 34], [.14, 40]]) { const a = w * u; x.beginPath(); x.moveTo(a, B); x.lineTo(a, B - 14 * z); x.quadraticCurveTo(a + b * z * .5, B - 31 * z, a + b * z, B - 14 * z); x.lineTo(a + b * z, B); x.fill(); } x.fillRect(w * .33, B - 34 * z, 2 * z, 34 * z); for (const [u, t] of TURB) { x.beginPath(); x.moveTo(w * u - 2.2 * z * t, h * .87); x.lineTo(w * u - 1 * z * t, h * .87 - 96 * z * t); x.lineTo(w * u + 1 * z * t, h * .87 - 96 * z * t); x.lineTo(w * u + 2.2 * z * t, h * .87); x.fill(); }
+      x.fillStyle = c; for (const [u, b] of [[.05, 46], [.095, 34], [.14, 40]]) { const a = w * u; x.beginPath(); x.moveTo(a, B); x.lineTo(a, B - 14 * z); x.quadraticCurveTo(a + b * z * .5, B - 31 * z, a + b * z, B - 14 * z); x.lineTo(a + b * z, B); x.fill(); if (season() === 'winter') { x.strokeStyle = snow(dark, .95); x.lineWidth = 3 * z; x.lineCap = 'round'; x.beginPath(); x.moveTo(a + 1, B - 14 * z); x.quadraticCurveTo(a + b * z * .5, B - 31 * z, a + b * z - 1, B - 14 * z); x.stroke(); } } x.fillRect(w * .33, B - 34 * z, 2 * z, 34 * z); for (const [u, t] of TURB) { x.beginPath(); x.moveTo(w * u - 2.2 * z * t, h * .87); x.lineTo(w * u - 1 * z * t, h * .87 - 96 * z * t); x.lineTo(w * u + 1 * z * t, h * .87 - 96 * z * t); x.lineTo(w * u + 2.2 * z * t, h * .87); x.fill(); }
       x.strokeStyle = dark ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.55)'; x.lineWidth = 2 * z; x.setLineDash([24 * z, 20 * z]); x.beginPath(); x.moveTo(0, h * .962); x.lineTo(w, h * .962); x.stroke(); x.setLineDash([]);
     }
   };
@@ -217,7 +263,7 @@ float far=over>.5?smoothstep(60.,30.,t0):smoothstep(46.,18.,t0);c*=far;float k=1
     const now = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
     el.innerHTML = `<h2>The sky</h2><p class="hs"></p><label class="hl"><span>Time</span><input type="range" min="0" max="23.95" step="0.05" aria-label="Time of day"><b></b></label><button class="hn" type="button">Back to now</button><div class="hw" role="group" aria-label="Weather"></div><label class="hc"><input type="checkbox"><span>Light and dark follow the sun</span></label>`;
     const q = s => el.querySelector(s), r = q('.hl input'), W3 = q('.hw'), c = q('.hc input');
-    const show = () => { const h = cfg.h ?? now(), L = lights(when()), m = L.moon.age, ph = m < 12 || m > 348 ? 'new moon' : m < 78 ? 'waxing crescent' : m < 102 ? 'first quarter' : m < 168 ? 'waxing gibbous' : m < 192 ? 'full moon' : m < 258 ? 'waning gibbous' : m < 282 ? 'last quarter' : 'waning crescent'; r.value = h; r.style.setProperty('--k', h / 23.95 * 100 + '%'); q('.hl b').textContent = hm(h); q('.hn').disabled = cfg.h === undefined; q('.hs').textContent = `Over London, looking south. ${L.sun.alt > 0 ? `The sun is ${Math.round(L.sun.alt)}° up` : 'The sun is down'}, ${ph}.`; [...W3.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.w === (KIND[cfg.w] ? cfg.w : ''))); W3.firstChild.textContent = `By itself: ${KIND[auto()].n.toLowerCase()}`; c.checked = !!auto1; };
+    const show = () => { const h = cfg.h ?? now(), L = lights(when()), m = L.moon.age, ph = m < 12 || m > 348 ? 'new moon' : m < 78 ? 'waxing crescent' : m < 102 ? 'first quarter' : m < 168 ? 'waxing gibbous' : m < 192 ? 'full moon' : m < 258 ? 'waning gibbous' : m < 282 ? 'last quarter' : 'waning crescent'; r.value = h; r.style.setProperty('--k', h / 23.95 * 100 + '%'); q('.hl b').textContent = hm(h); q('.hn').disabled = cfg.h === undefined; q('.hs').textContent = `Over London, looking south. ${L.sun.alt > 0 ? `The sun is ${Math.round(L.sun.alt)}° up` : 'The sun is down'}, ${ph}.`; const up = L.sun.alt < -4 ? L.planets.filter(p => p.alt > 4).map(p => `${p.name} (${['north', 'east', 'south', 'west'][Math.round(p.az / 90) % 4]})`) : []; if (up.length) q('.hs').textContent += ` Planets up now: ${up.join(', ')}.`; [...W3.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.w === (KIND[cfg.w] ? cfg.w : ''))); W3.firstChild.textContent = `By itself: ${KIND[auto()].n.toLowerCase()}`; c.checked = !!auto1; };
     const put = () => { save(); if (S) S.L = lights(when()); if (follow()) changed(); else api.repaint(); show(); };
     for (const [w, n] of [['', 'By itself'], ...Object.entries(KIND).map(([k, v]) => [k, v.n])]) { const b = document.createElement('button'); b.type = 'button'; b.dataset.w = w; b.textContent = n; b.onclick = () => { if (w) cfg.w = w; else delete cfg.w; put(); }; W3.append(b); }
     r.oninput = () => { cfg.h = +r.value; put(); }; q('.hn').onclick = () => { delete cfg.h; put(); }; c.onchange = () => { cfg.auto = auto1 = c.checked; put(); }; el.addEventListener('toggle', show); show();
@@ -228,7 +274,8 @@ float far=over>.5?smoothstep(60.,30.,t0):smoothstep(46.,18.,t0);c*=far;float k=1
     start, panel, show(on) { if (S) { S.on = on; S.box.hidden = !on; root.classList.toggle('airy', on); go(); } }, repaint() { if (S) { S.landKey = ''; S.glLast = 0; paint(performance.now(), true); go(); } },
     // called before the page is drawn. stored: the light or dark that the student chose, if any
     early(stored) { if (auto1 === undefined) auto1 = !stored; follow(); }, manual() { cfg.auto = auto1 = false; save(); }, get auto() { return !!auto1; }, night: () => 1 - sm(-13, -3, (S?.L || lights(when())).sun.alt),
-    lights, place, view, state: () => ({ S, W, cfg, kind: kind() }), set(o) { Object.assign(cfg, o); if ('auto' in o) auto1 = o.auto; if (S) S.L = lights(when()); if (!o.live) Object.assign(W, want()); delete cfg.live; if (follow()) changed(); else api.repaint(); }
+    // the colours of the lessons of this week, the newest last
+    balloons(l) { BAL = l; }, season, lights, place, view, state: () => ({ S, W, cfg, kind: kind() }), set(o) { Object.assign(cfg, o); if ('auto' in o) auto1 = o.auto; if (S) S.L = lights(when()); if (!o.live) Object.assign(W, want()); delete cfg.live; if (follow()) changed(); else api.repaint(); }
   };
   return api;
 })();
