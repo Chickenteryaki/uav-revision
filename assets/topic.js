@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  tabs.forEach(b=>b.onclick=()=>{const v=b.dataset.v;history.pushState(null,'',v==='grid'?location.pathname:'#'+v);go()});
  addEventListener('hashchange',go);addEventListener('popstate',go);addEventListener('storage',()=>{paint();run?.bars();tut?.bars();deck?.bars()});addEventListener('pageshow',e=>{if(e.persisted)paint()});$('.allq').onclick=e=>{e.preventDefault();history.pushState(null,'',location.pathname);go()};
  const m0=U.marks();if(two&&T.rows.filter(r=>r.s===1).flatMap(U.rowIds).every(i=>m0[i]===1))set=2;paint();go();
- // a topic that was just picked opens with its drawing on the whole screen
- let wait=0,pick='';try{pick=sessionStorage.getItem(SITE.pre+'.pick');sessionStorage.removeItem(SITE.pre+'.pick')}catch(e){}
- if(!views.grid.hidden&&!CALM){let B=[];if(+pick===n)wait=Motion.unfold($('.th'),$('.tart'),$$('.th .back,.th h1,.th .lead'),()=>B.forEach(a=>a?.finish()));B=cells.filter(c=>c.offsetParent).map((c,i)=>Motion.go(c,[{opacity:0,transform:'scale(.9) translateY(8px)'},{opacity:1,transform:'none'}],{duration:380,delay:wait+(i%20)*13+(i/20|0)*45,fill:'backwards'}))}first=false;document.documentElement.classList.remove('pre');
+ // the squares follow the heading, row by row
+ if(!views.grid.hidden&&!CALM)cells.filter(c=>c.offsetParent).forEach((c,i)=>Motion.go(c,[{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:340,delay:60+(i%20)*7+Math.min(i/20|0,9)*32,fill:'backwards'}));first=false;
 });

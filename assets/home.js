@@ -30,10 +30,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  // ---- the panels keep moving. A topic plays its drawing once, and again under the mouse
  const ART1=[];$$('.part').forEach(a=>Art.mount($('canvas',a),a.dataset.a,{mode:'play'}));
  $$('.card[data-n]').forEach(c=>{const q=Art.mount($('canvas',c),+c.dataset.n,{mode:'play',t:Art.S[c.dataset.n]?.pose});if(q){ART1.push([c,q]);q.draw();['pointerenter','focus'].forEach(k=>c.addEventListener(k,()=>q.play()));}
-  c.addEventListener('click',e=>{if(CALM||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem(SITE.pre+'.pick',c.dataset.n)}catch(x){}Motion.wash(c,e.clientX,e.clientY,()=>{location.href=c.href})})});
+  c.addEventListener('click',e=>{if(CALM||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem(SITE.pre+'.pick',c.dataset.n)}catch(x){}Motion.leave(c,$$('.card[data-n],.part,.prog>*,.grp>h2').filter(x=>x!==c),()=>{location.href=c.href})})});
  // the topics on the screen take turns: every two seconds another drawing plays
  if(!CALM&&ART1.length){let k=0;setInterval(()=>{if(document.hidden)return;const L=ART1.filter(([c])=>{const b=c.getBoundingClientRect();return b.top<innerHeight-60&&b.bottom>120});if(L.length)L[k++*3%L.length][1].play()},1900)}
- addEventListener('pageshow',e=>{if(e.persisted)$$('.veil').forEach(v=>v.remove())});
  // ---- arriving on the page
  const h1=$('.hero h1');let been=true;try{been=sessionStorage.getItem(SITE.pre+'.been');sessionStorage.setItem(SITE.pre+'.been','1')}catch(e){}
  try{Hero($('.hero'),{intro:!been})}catch(e){console.error(e)}skyUp({acc:'city',opt:'hills',uav:'field'}[SITE.id],()=>$('.hero'));try{Drift.start()}catch(e){console.error(e)}

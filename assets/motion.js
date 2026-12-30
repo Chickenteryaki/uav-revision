@@ -18,17 +18,13 @@ const Motion=(()=>{
  function party(){if(CALM)return;const w=innerWidth,h=innerHeight;[[.2,.75],[.8,.75],[.5,.6],[.32,.55],[.68,.55]].forEach(([a,b],i)=>setTimeout(()=>burst(w*a,h*b,34,17,1.5),i*170))}
  // ---- rockets that open into circles of shapes
  function fireworks(n){if(CALM)return;for(let i=0;i<n;i++)setTimeout(()=>{if(document.hidden)return;const x=innerWidth*(.12+Math.random()*.76),y=innerHeight*(.12+Math.random()*.4);burst(x,y,30,9+Math.random()*5,Math.PI*2)},i*260)}
- // ---- picking a topic: its colour spreads from the card, fills the screen, then shrinks to the top of its page
- const veil=c=>{const v=document.createElement('div');v.className='veil';v.style.background=c;document.body.append(v);return v};
- function wash(e,x,y,then){const b=e.getBoundingClientRect(),v=veil(getComputedStyle(e).getPropertyValue('--pan'));x||=b.x+b.width/2;y||=b.y+b.height/2;const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));go(e,[{transform:'none'},{transform:'scale(1.04)'}],{duration:260});v.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:340,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});burst(x,y,18,9,Math.PI*2);setTimeout(then,270)}
- function unfold(box,cv,words,skip){const v=veil(getComputedStyle(box).getPropertyValue('--pan')),s=v.getBoundingClientRect(),b=box.getBoundingClientRect(),c=cv.getBoundingClientRect(),z=Math.min(s.width*.6/c.width,s.height*.62/c.height),far=`translate(${s.width/2-c.x-c.width/2}px,${s.height/2-c.y-c.height/2}px)`,T=1500;v.style.pointerEvents='auto';document.body.classList.add('opening');document.documentElement.classList.remove('pre');
-  const A=[v.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:'inset(0px 0px 0px 0px round 0px)',offset:.52,easing:IN},{clipPath:`inset(${b.top}px ${s.width-b.right}px ${s.height-b.bottom}px ${b.left}px round 24px)`}],{duration:T,fill:'both'}),
-   cv.animate([{opacity:0,transform:`${far} scale(${z*.9})`,easing:OUT},{opacity:1,transform:`${far} scale(${z})`,offset:.2},{opacity:1,transform:`${far} scale(${z})`,offset:.52,easing:IN},{opacity:1,transform:'none'}],{duration:T,fill:'both'}),
-   ...words.map((e,i)=>e.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,delay:T*.78+i*70,easing:OUT,fill:'both'}))];
-  // a click or a key goes straight to the page
-  const end=e=>{if(!v.isConnected)return;if(e)skip();A.forEach(a=>a.cancel());v.remove();document.body.classList.remove('opening');removeEventListener('click',end);removeEventListener('keydown',end)};addEventListener('click',end);addEventListener('keydown',end);setTimeout(end,T+320);return T*.7}
- // the page of a picked topic is covered with its colour from the first moment, before its questions have loaded
- try{const p=location.pathname.match(/t(\d\d)(\.html)?$/);if(p&&!CALM&&!location.hash&&+sessionStorage.getItem(SITE.pre+'.pick')===+p[1]){const h=document.documentElement;h.classList.add('pre');setTimeout(()=>h.classList.remove('pre'),5e3);addEventListener('pagereveal',e=>e.viewTransition?.skipTransition())}}catch(e){}
+ // ---- picking a topic. The card gives way under the click, the rest steps back, and the next page is there at once.
+ // The heading of the topic then moves in by itself (.arriving in air.css). It does not wait for the questions to load
+ let left=[];
+ function leave(e,rest,then){left=[go(e,[{scale:1,filter:'none'},{scale:.975,filter:'brightness(1.08)'}],{duration:130,fill:'forwards'}),...rest.map(x=>go(x,[{opacity:1},{opacity:.38}],{duration:130,fill:'forwards'}))];setTimeout(then,95)}
+ // back on the page that was left: everything stands as before
+ addEventListener('pageshow',e=>{if(!e.persisted)return;left.forEach(a=>a?.cancel());left=[]});
+ try{const p=location.pathname.match(/t(\d\d)(\.html)?$/);if(p&&!CALM&&!location.hash&&+sessionStorage.getItem(SITE.pre+'.pick')===+p[1]){const h=document.documentElement;h.classList.add('arriving');setTimeout(()=>h.classList.remove('arriving'),1600)}sessionStorage.removeItem(SITE.pre+'.pick')}catch(e){}
  // the first visit: the words of the home page wait for their opening instead of showing, vanishing and coming back
  try{if(!CALM&&/(\/|index(\.html)?)$/.test(location.pathname)&&!sessionStorage.getItem(SITE.pre+'.been')){const h=document.documentElement;h.classList.add('first');setTimeout(()=>h.classList.remove('first'),2500)}}catch(e){}
  // the panel under the welcome waits for its own opening, so it is never seen twice
@@ -53,11 +49,11 @@ const Motion=(()=>{
  function reveal(groups){if(CALM||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);const k=x.target.kids;k.forEach(e=>e.classList.remove('wait'));lines(k,{y:22,gap:45,t:480,max:270})}),{rootMargin:'0px 0px 22% 0px'});
   groups.forEach(([box,kids])=>{if(box.getBoundingClientRect().bottom<0)return;box.kids=kids;kids.forEach(e=>e.classList.add('wait'));io.observe(box)})}
  // ---- cards lean towards the pointer
- function tilt(es){if(CALM||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;es.forEach(e=>{e.onpointermove=v=>{const b=e.getBoundingClientRect(),x=(v.clientX-b.x)/b.width,y=(v.clientY-b.y)/b.height;e.style.transform=`perspective(700px) translateY(-4px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*8}deg)`;e.style.setProperty('--x',x*100+'%');e.style.setProperty('--y',y*100+'%')};e.onpointerleave=()=>{e.style.transform=''}})}
+ function tilt(es){if(CALM||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;es.forEach(e=>{e.onpointermove=v=>{const b=e.getBoundingClientRect(),x=(v.clientX-b.x)/b.width,y=(v.clientY-b.y)/b.height;e.style.transform=`perspective(700px) translateY(-4px) rotateX(${(.5-y)*3.6}deg) rotateY(${(x-.5)*4.2}deg)`;e.style.setProperty('--x',x*100+'%');e.style.setProperty('--y',y*100+'%')};e.onpointerleave=()=>{e.style.transform=''}})}
  // ---- light and dark: the new colours open out from the button
  function swap(b,f){if(CALM||!document.startViewTransition){f();return}const r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),h=document.documentElement;h.classList.add('sw');const v=document.startViewTransition(f);
   v.ready.then(()=>h.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:620,easing:IN,pseudoElement:'::view-transition-new(root)'})).catch(()=>{});v.finished.finally(()=>h.classList.remove('sw'))}
- return{go,burst,from,party,fireworks,wash,unfold,right,wrong,draw,lines,slide,pill,count,reveal,tilt,swap}
+ return{go,burst,from,party,fireworks,leave,right,wrong,draw,lines,slide,pill,count,reveal,tilt,swap}
 })();
 
 // printing shows every drawing finished, even if it was still being drawn
