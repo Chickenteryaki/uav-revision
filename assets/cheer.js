@@ -12,7 +12,7 @@ const Cheer=(()=>{
  function about(o){const T=U.topics,m=U.marks(),openR=r=>U.rowIds(r).find(i=>m[i]!==1),t=T[(o.n||o.r?.t)-1];
   if(o.k==='deck')return{h:'Flashcards done',p:o.p,s:Art.score(o.c,o.g),g:t.n,t:9e3,n:0};
   if(o.k==='paper')return{h:o.h,p:o.p,s:Art.score(40,o.g),g:'',t:12e3,n:o.g>=28?8:0};
-  if(o.k==='set'){const i=t.rows.indexOf(o.r),nx=[...t.rows.slice(i+1),...t.rows.slice(0,i)].find(openR);return{h:`${o.r.w||LV[o.r.l]} set done`,p:`All ${o.r.n} ${(o.r.w||LV[o.r.l]).toLowerCase()} questions on ${t.short.toLowerCase()}${o.r.s===2?', set 2':''}.`,s:Art.set(o.r.l),g:t.n,go:nx&&[U.link(openR(nx)),`${nx.w||LV[nx.l]} questions next`],t:8e3,n:0}}
+  if(o.k==='set'){const i=t.rows.indexOf(o.r),nx=[...t.rows.slice(i+1),...t.rows.slice(0,i)].find(openR);return{h:`${o.r.w||LV[o.r.l]} set done`,p:`All ${o.r.n} ${(o.r.w||LV[o.r.l]).toLowerCase()} questions on ${t.short.toLowerCase()}${o.r.s===2?', set 2':''}.`,s:Art.level(o.r.l,t.n,o.r.n),g:t.n,go:nx&&[U.link(openR(nx)),`${nx.w||LV[nx.l]} questions next`],t:10e3,n:o.r.l>=4?6:0}}
   if(o.k==='topic'){const x=[...T.slice(o.n),...T.slice(0,o.n-1)].find(t=>t.rows.some(openR));return{h:'Topic done',p:`All ${num(t.q)} questions on ${t.short.toLowerCase()}.`,s:Art.whole(o.n),g:t.n,go:x&&[U.page(x.n),`Next topic: ${x.short}`],t:12e3,n:10}}
   if(o.k==='tut'){const f=t.rows.map(openR).find(Boolean);return{h:'Lessons finished',p:`All ${t.c} lessons on ${t.short.toLowerCase()}.`,s:Art.whole(o.n),g:t.n,go:f&&[U.link(f),'Start the questions'],t:12e3,n:4}}
   if(o.k==='all')return{h:'Every question done',p:`${num(U.total())} questions on ${T.length} topics. You finished all of it.`,s:Art.finale,g:'',go:['mixed.html','Mixed practice'],t:3e4,n:30};

@@ -19,12 +19,17 @@ const Motion=(()=>{
  // ---- rockets that open into circles of shapes
  function fireworks(n){if(CALM)return;for(let i=0;i<n;i++)setTimeout(()=>{if(document.hidden)return;const x=innerWidth*(.12+Math.random()*.76),y=innerHeight*(.12+Math.random()*.4);burst(x,y,30,9+Math.random()*5,Math.PI*2)},i*260)}
  // ---- picking a topic. The card gives way under the click, the rest steps back, and the next page is there at once.
- // The heading of the topic then moves in by itself (.arriving in air.css). It does not wait for the questions to load
- let left=[];
- function leave(e,rest,then){left=[go(e,[{scale:1,filter:'none'},{scale:.975,filter:'brightness(1.08)'}],{duration:130,fill:'forwards'}),...rest.map(x=>go(x,[{opacity:1},{opacity:.38}],{duration:130,fill:'forwards'}))];setTimeout(then,95)}
+ // Then the page zooms in on that card: its drawing grows and glides to the top of the topic, and goes on playing there from the same moment.
+ // This uses view transitions. A browser without them shows the heading sliding in (.arriving in air.css)
+ let left=[],pic=null,came=null;const H=document.documentElement,keep=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},take=k=>{try{const v=JSON.parse(sessionStorage.getItem(k));sessionStorage.removeItem(k);return v&&typeof v==='object'&&Date.now()-v.at<6e3?v:null}catch(e){return null}},zoom=(v,c)=>{H.style.setProperty('--vx',(+v.x||0)+'px');H.style.setProperty('--vy',(+v.y||0)+'px');H.classList.add(...c,'hold');
+  // the new page first does its heavy work. Only then does the picture start to move, so that nothing is skipped
+  let gone=0;const free=()=>{if(gone)return;gone=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{H.classList.remove('hold');setTimeout(()=>H.classList.remove(...c),1300)}))};addEventListener('DOMContentLoaded',()=>setTimeout(free,30));setTimeout(free,1500)};
+ function leave(e,n,rest,then){const b=e.getBoundingClientRect(),c=e.querySelector('canvas'),q=Art.get(c),v={n,at:Date.now(),x:b.x+b.width/2,y:b.y+b.height*.4};if(q)try{const s=q.s;v.t=!s.cyc&&q.t>s.pose*.7?s.pose-.02:q.t;v.pic=Art.still({...q,cv:c,t:v.t},384,198)}catch(x){}keep(SITE.pre+'.pick',v);if(v.pic?.length>4e5)delete v.pic;c.style.viewTransitionName='pick';pic=c;left=[go(e,[{scale:1},{scale:1.02}],{duration:110,fill:'forwards'}),...rest.map(x=>go(x,[{opacity:1},{opacity:.4}],{duration:110,fill:'forwards'}))];setTimeout(then,80)}
  // back on the page that was left: everything stands as before
- addEventListener('pageshow',e=>{if(!e.persisted)return;left.forEach(a=>a?.cancel());left=[]});
- try{const p=location.pathname.match(/t(\d\d)(\.html)?$/);if(p&&!CALM&&!location.hash&&+sessionStorage.getItem(SITE.pre+'.pick')===+p[1]){const h=document.documentElement;h.classList.add('arriving');setTimeout(()=>h.classList.remove('arriving'),1600)}sessionStorage.removeItem(SITE.pre+'.pick')}catch(e){}
+ addEventListener('pageshow',e=>{if(!e.persisted)return;left.forEach(a=>a?.cancel());left=[];if(pic)pic.style.viewTransitionName='';pic=null});
+ if(!CALM){const p=location.pathname.match(/t(\d\d)(\.html)?$/),v=p&&take(SITE.pre+'.pick');if(v&&!location.hash&&v.n===+p[1]){came=v;zoom(v,['arriving','zoomed']);if(/^data:image\/png;base64,[\w+/=]+$/.test(v.pic||''))H.style.setProperty('--pic',`url(${v.pic})`)}
+  // from the card of a subject on the hub
+  else if(!p){const z=take('aero.zoom');if(z)zoom(z,['zoomed'])}}
  // the first visit: the words of the home page wait for their opening instead of showing, vanishing and coming back
  try{if(!CALM&&/(\/|index(\.html)?)$/.test(location.pathname)&&!sessionStorage.getItem(SITE.pre+'.been')){const h=document.documentElement;h.classList.add('first');setTimeout(()=>h.classList.remove('first'),2500)}}catch(e){}
  // the panel under the welcome waits for its own opening, so it is never seen twice
@@ -53,7 +58,7 @@ const Motion=(()=>{
  // ---- light and dark: the new colours open out from the button
  function swap(b,f){if(CALM||!document.startViewTransition){f();return}const r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),h=document.documentElement;h.classList.add('sw');const v=document.startViewTransition(f);
   v.ready.then(()=>h.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:620,easing:IN,pseudoElement:'::view-transition-new(root)'})).catch(()=>{});v.finished.finally(()=>h.classList.remove('sw'))}
- return{go,burst,from,party,fireworks,leave,right,wrong,draw,lines,slide,pill,count,reveal,tilt,swap}
+ return{came,go,burst,from,party,fireworks,leave,right,wrong,draw,lines,slide,pill,count,reveal,tilt,swap}
 })();
 
 // printing shows every drawing finished, even if it was still being drawn
