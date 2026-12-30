@@ -1,0 +1,5 @@
+// The island on the home page: click it, and a real planner finds the way for the UAV.
+function Hero(el){const box=$('.field',el),say=$('.fsay',el),M=$$('.meth button',el);let F=null;
+ const HOW={astar:r=>`<b>A*</b> searched ${r.tried} grid points, always the one with the lowest cost so far plus distance left.`,prm:r=>`<b>PRM</b> built one net of ${r.tried} points and searches it again for every trip.`,rrt:r=>`<b>RRT</b> grew a tree of ${r.tried} random points until one reached the goal.`};
+ const opt={left:W=>W>1190?W/2-592+590:W*.45,onplan(res,m,own){const r=res[m];if(!r)return;const km=k=>(res[k].len*Field.KM).toFixed(1)+' km',o=Object.keys(res).filter(k=>k!==m&&res[k]);say.innerHTML=(own?'':'Click the island to send the UAV there, or drag to turn it. ')+HOW[m](r)+` Route: <b>${km(m)}</b>`+(own&&o.length?`, against ${o.map(k=>`${km(k)} with ${Field.NAME[k]}`).join(' and ')}.`:'.')}};
+ const start=()=>{try{F=Field(box,opt)}catch(e){console.error(e);F=null}};opt.again=start;start();if(!F){$('.fctl',el).remove();return}M.forEach(b=>b.onclick=()=>{press(b,M);F.method(b.dataset.m)})}

@@ -1,0 +1,37 @@
+// The lessons of a topic. Each has the idea, often a drawing that moves or that you control, worked questions that open one step at a time, the usual mistake, then one to try.
+// a drawing with its slider for the time, one slider for each number you can change, and the words that go with it
+function stage(F){const c=$('canvas',F),s=Art.S[c.dataset.a];if(!s){F.remove();return}const a=Art.mount(c,c.dataset.a,{mode:s.live?'rest':'play',q:1.5}),box=$('.ctl',F),said=$('.said',F);
+ if(!s.live){const d=document.createElement('div');d.className='scrub';d.innerHTML='<button type="button" class="ln">Pause</button><input type="range" min="0" max="1" step="0.002" value="0" aria-label="Move through the drawing">';box.append(d);const b=$('button',d),r=$('input',d),put=()=>{const k=a.at();r.value=k;r.style.setProperty('--k',k*100+'%')};b.hidden=CALM;a.tick=put;put();b.onclick=()=>{const on=a.mode==='play';on?a.stop():a.play();b.textContent=on?'Play':'Pause'};r.oninput=()=>{a.seek(+r.value);r.style.setProperty('--k',r.value*100+'%');b.textContent='Play'}}
+ const tellIt=()=>{if(s.say){said.innerHTML=s.say(a.v,a.st);tex(said)}},redraw=()=>{a.draw();tellIt()};
+ const V=Object.entries(s.v||{});if(V.length){const g=document.createElement('div');g.className='vars';for(const[k,[n,lo,hi,step,,u='']]of V){const w=document.createElement('label'),dp=(String(step).split('.')[1]||'').length,show=()=>{$('b',w).textContent=(+a.v[k]).toFixed(dp).replace('-','\u2212')+u;$('input',w).style.setProperty('--k',(a.v[k]-lo)/(hi-lo)*100+'%')};w.innerHTML=`<span>${n}</span><input type="range" min="${lo}" max="${hi}" step="${step}" value="${a.v[k]}"><b></b>`;show();tex(w);$('input',w).oninput=x=>{a.v[k]=+x.target.value;show();s.set?.(a.v,a.st,k);redraw()};g.append(w)}box.append(g)}
+ if(s.btn){const g=document.createElement('div');g.className='vbtn';for(const[n,f]of s.btn){const b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent=n;b.onclick=()=>{f(a.v,a.st,a);$$('input[type=range]',box).forEach(()=>0);redraw()};g.append(b)}box.append(g)}
+ if(s.hit){c.style.cursor='crosshair';c.style.touchAction='none';let down=false;const at=e=>{const b=c.getBoundingClientRect(),[x,y,z]=a.map||[0,0,1];s.hit(a.v,(e.clientX-b.x-x)/z,(e.clientY-b.y-y)/z,a.st);redraw()};c.onpointerdown=e=>{down=true;try{c.setPointerCapture(e.pointerId)}catch(_){}at(e)};c.onpointermove=e=>{if(down&&s.drag)at(e)};c.onpointerup=c.onpointercancel=()=>{down=false}}
+ s.set?.(a.v,a.st);a.draw();tellIt();if(!s.say)said.remove();return a}
+function tutorial(box,n){
+ const L=U.les[n]||[];if(!L.length)return null;
+ const id=k=>`l${n}.${String(k+1).padStart(2,'0')}`,T=U.topics[n-1];let at=-1;
+ box.innerHTML=`<nav class="toc" aria-label="Lessons"><a class="toct" href="${U.page(n)}">${T.short}</a><p class="tocn"></p><ol>${L.map((e,k)=>`<li><a href="#learn-${k+1}"><i>${k+1}</i><span>${e.t}</span></a></li>`).join('')}</ol></nav><div class="les"></div>`;tex($('.toc',box));
+ const les=$('.les',box),links=$$('.toc li a',box);
+ function bars(){const m=U.learnt(),k=L.filter((e,i)=>m[id(i)]).length;links.forEach((a,i)=>{const on=!!m[id(i)];if(on&&!a.matches('.ok')&&at>=0)Motion.go($('i',a),[{transform:'scale(.6)'},{transform:'scale(1.35)',offset:.5},{transform:'none'}],{duration:480});a.classList.toggle('ok',on);a.setAttribute('aria-label',`Lesson ${i+1}: ${$('span',a).textContent}${on?', done':''}`);i===at?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current')});$('.tocn',box).textContent=k===L.length?`All ${k} lessons done`:k?`${k} of ${L.length} lessons done`:`${L.length} lessons`}
+ const fig=a=>`<figure class="anim${Art.S[a[0]]?.v||Art.S[a[0]]?.hit?' lab':''}"><canvas data-a="${a[0]}" role="img" aria-label="${a[1].replace(/<[^>]+>|\$/g,'').replace(/"/g,'&quot;')}"></canvas><p class="said" role="status"></p><div class="ctl"></div><figcaption>${a[1]}</figcaption></figure>`;
+ function show(k){k=Math.max(0,Math.min(L.length-1,k));const was=at;at=k;const e=L[k],m=U.marks(),done=U.learnt()[id(k)],go=(e.p||[]).filter(i=>U.isId(i));
+  les.innerHTML=`<p class="lno">Lesson ${k+1} of ${L.length}</p><h1>${e.t}</h1><div class="idea im">${e.i}</div>${(e.a||[]).map(fig).join('')}`+
+   e.w.map((w,j)=>`<section class="ex pt0"><h2>${e.w.length>1?`Worked question ${j+1}`:'Worked question'}</h2><div class="wq"><div class="qb im">${w.q}</div></div><ol class="steps" aria-live="polite">${w.s.map((s,i)=>`<li class="step pt0"><b class="sn" aria-hidden="true">${i+1}</b><div><p class="do">${s[0]}</p>${s[1]?`<div class="why im">${s[1]}</div>`:''}${s[2]?`<div class="mt im">${s[2]}</div>`:''}</div></li>`).join('')}</ol></section>`).join('')+
+   `<div class="act nxt"><button class="btn" type="button"></button><button class="ln" type="button">Show every step</button></div>
+   <div class="tail pt0"><div class="notes">${e.x?`<section class="wo"><h2>Watch out</h2><div class="im">${e.x}</div></section>`:''}${e.k?`<section><h2>Exam tip</h2><div class="im">${e.k}</div></section>`:''}</div>${e.y.length?`<section class="turn"><h2>Your turn</h2><p class="sub">Cover the steps above, then try ${e.y.length>1?'these':'this'}.</p></section>`:''}
+   <section class="prac"${go.length?'':' hidden'}><h2>Practice questions on this</h2><div class="chips">${go.map(i=>`<a class="chip l${U.info(i).l}${m[i]===1?' m1':''}" href="#${i}">${U.name(i)}</a>`).join('')}</div></section>
+   <div class="act"><a class="btn" href="${k+1<L.length?`#learn-${k+2}`:U.page(n)}">${k+1<L.length?'Next lesson':'Go to the questions'}</a>${k?`<a class="btn alt" href="#learn-${k}">Lesson before</a>`:''}</div></div>`;
+  tex(les);
+  // the questions to try. The lesson is done when all of them are right
+  const right=new Set(),turn=$('.turn',les);e.y.forEach((q,j)=>{const c=card(q,{turn:1,marked:()=>{right.add(j);if(right.size===e.y.length)finish(k)}});if(e.y.length>1){const h=document.createElement('p');h.className='tq';h.textContent=`Question ${j+1}`;turn.append(h)}turn.append(c)});
+  $$('.anim',les).forEach(stage);
+  const P=$$('.pt0',les),b=$('.nxt .btn',les),nxt=$('.nxt',les);let up=0;
+  const label=()=>{const p=P[up];nxt.hidden=!p;if(p)b.textContent=p.matches('.tail')?(e.y.length?'Now try one':'Finish the lesson'):p.matches('.ex')?'Next worked question':$('.sn',p).textContent==='1'?'Show step 1':'Next step'};
+  const reveal=(p,wait=0)=>{p.hidden=false;if(p.matches('.step'))Motion.lines([$('.sn',p),...$('.sn+div',p).children],{wait,gap:90,t:420});else if(p.matches('.tail')){Motion.lines([...p.children],{gap:80});if(!e.y.length)finish(k)}else Motion.lines([p]);Motion.draw(p,120)};
+  P.forEach((p,i)=>{p.hidden=!done&&i>0});up=done?P.length:Math.min(1,P.length-(e.w.length?0:1));label();
+  b.onclick=()=>{const p=P[up++];reveal(p);label();const to=nxt.hidden?p:nxt;to.scrollIntoView({block:nxt.hidden?'start':'nearest',behavior:CALM?'auto':'smooth'})};
+  $('.nxt .ln',les).onclick=()=>{P.slice(up).forEach(p=>{p.hidden=false});up=P.length;label();if(!e.y.length)finish(k)};if(!e.w.length)$('.nxt .ln',les).hidden=true;
+  bars();if(was!==k){if(was>=0)Motion.slide(les,k>was?26:-26);if($('.wq',les))Motion.draw($('.wq',les),80)}links[k].scrollIntoView?.({block:'nearest'})}
+ function finish(k){if(!U.learn(id(k)))return;bars();const m=U.learnt();if(L.every((e,i)=>m[id(i)]))setTimeout(()=>Cheer.show([{k:'tut',n}]),CALM?0:700);else toast(`Lesson ${k+1} done`)}
+ const first=()=>{const m=U.learnt(),i=L.findIndex((e,k)=>!m[id(k)]);return i<0?0:i};
+ return{show,bars,first,size:L.length,get at(){return at}}}
