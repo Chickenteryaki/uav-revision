@@ -71,6 +71,9 @@ const press=(b,all)=>{Motion.pill(all.find(x=>x.getAttribute('aria-pressed')==='
 const theme=t=>{document.documentElement.dataset.theme=t};
 theme(U.get('theme','')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 
+// the sky of a page: a whole scene on the home page, a quiet band behind other headings
+const skyUp=(scene,until)=>{try{Heaven.start({scene,until});Heaven.panel($('#skyp'))}catch(e){console.error(e)}};
+
 // ---------------------------------------------------------------- formulas. Text between $ signs is typeset. Accounting has none: $ is money there
 const TEX=/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g;
 function tex(root){if(!SITE.tex||!window.katex||!root)return root;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.includes('$')&&!n.parentElement.closest('.katex,script,style,textarea')?1:2}),L=[];while(w.nextNode())L.push(w.currentNode);
@@ -137,8 +140,8 @@ const Sync=(()=>{
  return{stamp,local,merge,apply,tidy,enc,dec,now,soon,connect,off,code,text,get state(){return state},get why(){return why},get when(){return when}}
 })();
 document.addEventListener('DOMContentLoaded',()=>{
- const b=$('.themebtn'),f=()=>{const t=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';b.title=t;b.setAttribute('aria-label',t)};f();
- b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';U.set('theme',t);Motion.swap(b,()=>{theme(t);f();dispatchEvent(new Event('u-theme'))})};
+ const b=$('.themebtn'),f=()=>{const t=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';b.title=t;b.setAttribute('aria-label',t)};f();addEventListener('u-theme',f);
+ b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';U.set('theme',t);Heaven.manual();Motion.swap(b,()=>{theme(t);dispatchEvent(new Event('u-theme'))})};
  const c=()=>{const e=$('.syncchip');e.dataset.s=Sync.state;e.textContent=Sync.text();e.title=Sync.why};addEventListener('u-sync',c);c();
  const d=()=>{const n=daysTo(),e=$('.cd');e.hidden=n===null||n<0;e.innerHTML=n===0?'<b>Exam today</b>':`<b>${n}</b> ${n===1?'day':'days'} left`};d();const f2=()=>{const s=U.streak(),e=$('.stc');e.hidden=!s.n;$('b',e).textContent=s.n;$('.flame',e).dataset.s=s.done?'on':'wait';e.title=s.done?'Done for today':'Not done yet today';$('.vh',e).textContent=` day streak. ${e.title}.`};f2();['storage','u-day','focus'].forEach(k=>addEventListener(k,f2));addEventListener('storage',d);addEventListener('u-exam',d);
 });
