@@ -87,7 +87,7 @@ const Sync=(()=>{
  // which items may be saved, what each looks like, and the entry each one lives in
  const MAPS={m:['marks',(k,v)=>U.okId(k)&&(v===1||v===2)],f:['cards',(k,v)=>U.isCard(k)&&U.okCard(v)],L:['learn',(k,v)=>U.isLes(k)&&v===1],d:['days',(k,v)=>U.isDay(k)&&v===1]};
  if(SITE.id==='acc')MAPS.l=['lessons',(k,v)=>/^T(1[01]|[1-9])$/.test(k)&&num(v)];
- if(SITE.id==='uav')for(let n=1;n<9;n++){MAPS['p'+n]=['paper.'+n,(k,v)=>/^[AB]\d{1,2}$/.test(k)&&num(v)];MAPS['t'+n]=['ticks.'+n,(k,v)=>/^[AB]\d{1,2}$/.test(k)&&v===true]}
+ if(SITE.id==='uav')for(let n=1;n<11;n++){MAPS['p'+n]=['paper.'+n,(k,v)=>/^[AB]\d{1,2}$/.test(k)&&num(v)];MAPS['t'+n]=['ticks.'+n,(k,v)=>/^[AB]\d{1,2}$/.test(k)&&v===true]}
  if(OPT){MAPS.k=['mock.marks',(k,v)=>/^M[1-4]-Q[1-4]$/.test(k)&&Number.isFinite(+v)&&v>=0&&v<=20];MAPS.q=['mock.time',(k,v)=>/^[1-4]$/.test(k)&&obj(v)===v]}
  const ONE={exam:day,last:v=>U.okId(v)};if(SITE.id==='uav')for(let n=1;n<9;n++)ONE['c'+n]=v=>obj(v)===v&&[v.used,v.from].every(x=>typeof x==='number'&&x>=0&&isFinite(x));
  const LK=k=>/^c\d$/.test(k)?'clock.'+k[1]:k,cut=k=>{const i=k.indexOf(':');return i<0?null:[k.slice(0,i),k.slice(i+1)]};
